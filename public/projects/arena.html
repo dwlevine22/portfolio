@@ -27,7 +27,7 @@
   <div class="cs-head">
     <a class="crumb mono" href="/projects">← ~/projects</a>
     <h1>3D Arena Map</h1>
-    <p class="lede">Arenas are hard to find your way around. I designed and shipped a phone-first 3D map that starts from your seat or gate and walks you to what you need.</p>
+    <p class="lede">Arenas are hard to find your way around. I designed a phone-first 3D map, built with Claude Code, that starts from your seat or gate and walks you to what you need.</p>
     <div class="btns">
       <a class="btn" href="https://arena.davidlevine.dev/" target="_blank" rel="noopener">Open the arena <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
     </div>
@@ -38,10 +38,16 @@
     </dl>
     <div class="cards glance">
       <div class="card"><span class="mono">// the problem</span><p>In a building with several floors, it's hard to tell where you are, what's nearby and how to get there.</p></div>
-      <div class="card"><span class="mono">// what I did</span><p>Built a working 3D arena, tried each version, and redesigned how people get directions.</p></div>
+      <div class="card"><span class="mono">// what I did</span><p>Directed Claude Code to build a 3D arena, tried each version on my phone, and redesigned how people get directions.</p></div>
       <div class="card"><span class="mono">// outcome so far</span><p>A live prototype, with routes to every public place checked automatically. Testing with people is next.</p></div>
     </div>
   </div>
+
+    <h2 class="who-h">Who did what</h2>
+    <div class="cards who">
+      <div class="card"><span class="mono">// my part</span><ul><li>The idea of a 3D arena, which I shaped while brainstorming with Claude, and the brief: places to find and directions to follow</li><li>Made it phone-first, and tried every build on my own phone</li><li>The redesign in each round, such as dropping the From and To form, the continuous walk, Accessible route, spreading the floors apart and the camera moves</li><li>Deploying it</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code and the 3D model, and laid out the arena's places</li><li>Designed the first version's interface, which I then reworked</li><li>Built the route finding, and the automated tests that check every route</li><li>Designed most of the edge states and their wording</li><li>Drafted this case study, including the assumptions and "where this could live", which I reviewed</li></ul></div>
+    </div>
 
   <figure class="cs-hero">
     <img src="/images/arena.jpg" width="1280" height="800" alt="Three phone screens: exploring one floor of the 3D arena, directions to Section 313, and the walk following a blue dot along the concourse">
@@ -75,7 +81,7 @@
   <section class="chapter" id="research" aria-labelledby="research-h">
     <span class="mono">02 · research &amp; synthesis</span>
     <h2 id="research-h">No interviews yet. Here's what I used instead.</h2>
-    <p>I haven't talked to arena visitors. I built a working version first, then let these guide each round:</p>
+    <p>I haven't talked to arena visitors. Claude built a working version from my brief first, then these guided each round:</p>
     <div class="cards">
       <div class="card"><b>Trying every build</b><p>I set it up to run on my own phone, and turned what bothered me into the next round.</p></div>
       <div class="card"><b>Familiar maps</b><p>Google Maps and Apple Maps set the expectation: the map follows you as you move.</p></div>
@@ -85,6 +91,7 @@
     <p class="big-quote">It will almost certainly be used on a phone, on the way to the arena or inside it.</p>
     <p>Someone who is walking needs one instruction at a time and a map that keeps up. That turned a map with a directions form into a walk you follow.</p>
     <h3>Assumptions to test</h3>
+    <p>Claude drafted these from my decisions.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">assumption</th><th scope="col">decision</th><th scope="col">how to test it</th></tr></thead>
@@ -103,7 +110,7 @@
     <p>I didn't compare separate concepts side by side here. I took one working idea through several rounds, and replaced the parts that didn't hold up.</p>
     <article class="compare">
       <h4>Getting directions</h4>
-      <p>The first build asked people to fill in a form. I removed it, because the app can already know both ends of the trip.</p>
+      <p>Claude's first build asked people to fill in a form. I removed it, because the app can already know both ends of the trip.</p>
       <div class="pair phone">
         <figure><figcaption><b>before</b> · first build</figcaption><img src="/images/arena/m-before-directions.jpg" width="780" height="1688" loading="lazy" alt="First build on a phone: Explore and Directions tabs, From and To fields, five nearest shortcuts and a Step-free route switch"></figure>
         <figure class="after"><figcaption><b>after</b> · now</figcaption><img src="/images/arena/m-directions.jpg" width="780" height="1688" loading="lazy" alt="Directions now: Section 313, 105 m away, a Start walking there button, an Accessible route switch and the first steps"></figure>
@@ -116,7 +123,7 @@
     </article>
     <article class="compare">
       <h4>Following the route</h4>
-      <p>This is the decision that changed the project. The first guide was a stack of cards to read; now the map walks with you.</p>
+      <p>This is the decision that changed the project. Claude's first guide was a stack of cards to read. I asked for a walk that the map follows, like a phone maps app.</p>
       <div class="pair phone">
         <figure><figcaption><b>before</b> · first build</figcaption><img src="/images/arena/m-before-walk.jpg" width="780" height="1688" loading="lazy" alt="First build: step 2 of 5, a card with a long instruction, Back and Next buttons, and the route drawn on the map"></figure>
         <figure class="after"><figcaption><b>after</b> · now</figcaption><img src="/images/arena/m-walk.jpg" width="780" height="1688" loading="lazy" alt="The walk now: the camera follows a blue dot along the concourse past labeled shops, with one instruction, Continue straight, and a Pause button"></figure>
@@ -183,6 +190,7 @@
     </div>
 
     <h3>Edge and error states</h3>
+    <p>Claude designed most of these, and wrote their wording.</p>
     <div class="phones four">
       <figure><img src="/images/arena/m-state-no-match.jpg" width="780" height="1688" loading="lazy" alt="Search for poutine: Nothing matches poutine. Try food, restroom, water or a section number"><figcaption>No results: suggests what to try instead.</figcaption></figure>
       <figure><img src="/images/arena/m-state-ticket.jpg" width="780" height="1688" loading="lazy" alt="The Lantern Room card with a Club or Suite ticket label"><figcaption>Ticket needed: says so before you go.</figcaption></figure>

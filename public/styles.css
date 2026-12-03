@@ -437,3 +437,11 @@ main { padding-bottom: 24px; }
 @media (min-width: 720px) { .evidence { grid-template-columns: 1.7fr 1fr; } }
 .evidence figure { margin: 0; }
 .evidence figure:last-child { max-width: 300px; }
+
+/* Case studies: who did what, me and Claude */
+.who-h { font-size: 1.35rem; letter-spacing: -.015em; margin: 36px 0 0; }
+.cards.who { margin-top: 14px; }
+@media (min-width: 840px) { .cards.who { grid-template-columns: 1fr 1fr; } }
+.who .card .mono { display: block; color: var(--mint); margin-bottom: 8px; }
+.who ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--text); font-size: .95rem; }
+.who li::marker { color: var(--mint); }

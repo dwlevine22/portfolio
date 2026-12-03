@@ -28,7 +28,7 @@
   <div class="cs-head">
     <a class="crumb mono" href="/projects">← ~/projects</a>
     <h1>Card Payment Redesign</h1>
-    <p class="lede">Paying a credit card means choosing an amount, often without seeing what that choice costs. I redesigned the payment flow and added a feature that shows the cost while you choose.</p>
+    <p class="lede">Paying a credit card means choosing an amount, often without seeing what that choice costs. I redesigned the payment flow and added a feature that shows the cost while you choose, with Claude Code building the prototype.</p>
     <dl class="facts">
       <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
       <div><dt>// status</dt><dd>Working prototype; not yet tested with people</dd></div>
@@ -42,6 +42,12 @@
     </div>
     <p class="note mono">An unsolicited concept, using Capital One's app as its reference. Not affiliated with or endorsed by Capital One. The prototype is unbranded, and its card, accounts and amounts are made up.</p>
   </div>
+
+    <h2 class="who-h">Who did what</h2>
+    <div class="cards who">
+      <div class="card"><span class="mono">// my part</span><ul><li>Picked this idea from finance projects Claude suggested, and asked to make it a redesign of a real app</li><li>Captured my own app's screens and statement, and wrote my first impressions of them</li><li>Sketched the main screen, the amount picker and the total payment calculator on paper</li><li>Decided the changes, such as amount before date, the calculator as the amount screen, starting empty, keeping the minimum and all four amounts, and the Other box</li><li>Chose the hybrid approach and the blue, unbranded look</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the prototype's code, and the payoff math</li><li>Gathered the research, and drafted the findings from our review of my screenshots</li><li>Added parts beyond my sketches: the first build's cost lines, the warnings, the confirmation screen and the edge-state wording</li><li>Suggested the project idea and the hybrid approach, and ran the automated tests that found and fixed the bugs</li><li>Drafted this case study, which I reviewed</li></ul></div>
+    </div>
 
   <section class="proto" aria-labelledby="proto-h">
     <a class="still" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank."><img src="/images/card/amount-250.jpg" width="780" height="1688" alt="Open the prototype: Select amount, with $250 chosen and a bar showing payment, remaining balance and interest"></a>
@@ -67,7 +73,7 @@
   <section class="chapter" id="problem" aria-labelledby="problem-h">
     <span class="mono">01 · problem &amp; context</span>
     <h2 id="problem-h">The cost is on the statement. The choice is somewhere else.</h2>
-    <p>I reviewed my own Capital One app and my January 2026 statement. The statement says how long paying only the minimum takes and what it adds up to. The two app screens where I'd pick an amount didn't show any cost.</p>
+    <p>I captured the payment screens of my own Capital One app and my January 2026 statement, and reviewed them with Claude. The statement says how long paying only the minimum takes and what it adds up to. The two app screens where I'd pick an amount didn't show any cost.</p>
     <div class="evidence">
       <figure><img src="/images/card/statement.jpg" width="750" height="476" loading="lazy" alt="The statement's Payment Information box: a Minimum Payment Warning and a one-row table saying how long paying only the minimum takes and the estimated total, with my numbers blacked out"><figcaption>The statement: what paying only the minimum takes and adds up to. My numbers are covered.</figcaption></figure>
       <figure><img src="/images/card/before-select.jpg" width="772" height="1676" loading="lazy" alt="Capital One's Select amount screen: four amounts, covered, labeled Last statement balance, Current balance, Last posted payment and Minimum payment, with Other amount and About payment options, and no cost shown"><figcaption>Capital One's Select amount: no cost beside any option.</figcaption></figure>
@@ -96,7 +102,7 @@
     <p>I haven't interviewed cardholders. I used published studies, public data, and a close review of one real payment flow. Claude gathered the sources.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">what I found</th><th scope="col">source</th><th scope="col">what it means here</th></tr></thead>
+        <thead><tr><th scope="col">what the research says</th><th scope="col">source</th><th scope="col">what it means here</th></tr></thead>
         <tbody>
           <tr><td>About 15% of general-purpose card accounts paid only the minimum in a given cycle</td><td>CFPB, 2025 report (2024 data)</td><td>The minimum is a common choice, worth designing for</td></tr>
           <tr><td>People shown a minimum repaid less: £99 on average, against £175 without it</td><td>Stewart, 2009 (mock bill)</td><td>A visible minimum may pull payments down, so its cost has to be visible too</td></tr>
@@ -108,7 +114,7 @@
     </div>
     <h3>The insight that shaped the design</h3>
     <p class="big-quote">The cost exists. It just isn't where the decision happens.</p>
-    <p>Moving it there is my bet, not a proven fix. Studies of cost warnings found small effects, so this needs a real test before I'd claim it helps.</p>
+    <p>Claude drew this from our review of my screenshots, and it's the bet the project rests on, not a proven fix. Studies of cost warnings found small effects, so this needs a real test before I'd claim it helps.</p>
   </section>
 
   <section class="chapter" id="ideation" aria-labelledby="ideation-h">
@@ -122,13 +128,13 @@
     </div>
 
     <h3>Round 1: explain each amount in words</h3>
-    <p>The first build put a cost line under every option, then a small table under the amount you chose.</p>
+    <p>Claude's first build added a cost line under every option, which wasn't in my sketches, then a small table under the amount you chose.</p>
     <div class="phones flow">
       <figure><img src="/images/card/first-amounts.jpg" width="780" height="1688" loading="lazy" alt="First build: Select amount, each option with a line saying whether it avoids interest or how long it takes to pay off"><figcaption>First build · A cost line under each option.</figcaption></figure>
       <figure><img src="/images/card/first-cost.jpg" width="780" height="1688" loading="lazy" alt="First build: $250 selected, with a one-row table showing the time to pay off and the total"><figcaption>First build · One row for the amount you chose.</figcaption></figure>
     </div>
     <h3>Round 2: show it instead</h3>
-    <p>I replaced those lines with a total payment calculator, and then made the calculator the amount screen itself, so nobody can choose an amount without seeing its cost. It borrows the bar people know from checking phone storage: your payment, the balance that's left, and the interest added along the way.</p>
+    <p>I replaced those lines with a total payment calculator, and then made the calculator the amount screen itself. Claude pointed out that a separate calculator would be easy to skip. It borrows the bar people know from checking phone storage: your payment, the balance that's left, and the interest added along the way.</p>
     <div class="phones flow">
       <figure><img src="/images/card/amount-empty.jpg" width="780" height="1688" loading="lazy" alt="Select amount, final: an empty bar that says Choose an amount to see your total, four amount cards and an Other field"><figcaption>Nothing is preselected.</figcaption></figure>
       <figure><img src="/images/card/amount-minimum.jpg" width="780" height="1688" loading="lazy" alt="The minimum selected: interest takes up more than half of the bar, and the total is $4,312.27 over 11 years, 1 month"><figcaption>The minimum: more interest than balance.</figcaption></figure>
@@ -144,14 +150,14 @@
         <thead><tr><th scope="col">first idea</th><th scope="col">now</th><th scope="col">why</th></tr></thead>
         <tbody>
           <tr><td>Date before amount</td><td>Amount first</td><td>Claude pointed out the odd order. I agreed: how much to pay matters more</td></tr>
-          <tr><td>A cost line under every option</td><td>One bar that updates with your choice</td><td>One picture instead of four lines of text</td></tr>
+          <tr><td>A cost line under every option</td><td>One bar that updates with your choice</td><td>My sketches traded the lines for one bar</td></tr>
           <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
-          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>It matches the bar, so the estimates changed between rounds</td></tr>
+          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>Claude's change, so the math matches my bar. The estimates changed between rounds</td></tr>
           <tr><td>A three-row comparison table</td><td>Only the amount you chose</td><td>The numbers speak for themselves</td></tr>
           <tr><td>Other amount on a separate screen</td><td>Typed right in the list</td><td>No extra screen, and the decimal point fills in by itself</td></tr>
           <tr><td>Buttons for picking a date</td><td>Today, plus a scrollable calendar</td><td>Claude added the buttons; my sketch had a calendar, with the due date marked</td></tr>
           <tr><td>Removing one preset amount</td><td>Keeping all four</td><td>People keep the choices they know, and pick one in two taps once the popup is open</td></tr>
-          <tr><td>A Capital One redesign, start to finish</td><td>A hybrid: the case study names the product, the demo is unbranded</td><td>A working copy of a real bank's screen could be mistaken for the bank's own</td></tr>
+          <tr><td>A Capital One redesign, start to finish</td><td>A hybrid: the case study names the product, the demo is unbranded</td><td>Claude's suggestion, which I chose: a working copy of a real bank's screen could be mistaken for the bank's own</td></tr>
         </tbody>
       </table>
     </div>
@@ -170,6 +176,7 @@
       <figure><img src="/images/card/amount-statement.jpg" width="780" height="1688" loading="lazy" alt="Last statement balance chosen: no interest, and a total of $1,840.68 over 2 months"><figcaption>Another choice: paying the statement, with no interest.</figcaption></figure>
     </div>
     <h3>Edge and error states</h3>
+    <p>I asked Claude to handle these sensibly; it designed them and wrote their wording.</p>
     <div class="phones flow">
       <figure><img src="/images/card/state-over.jpg" width="780" height="1688" loading="lazy" alt="Other amount of $3,000 in red: Enter $1,840.68 or less, your current balance. The bar says That's more than you owe"><figcaption>Over the balance: explains why, and the button is off.</figcaption></figure>
       <figure><img src="/images/card/state-never.jpg" width="780" height="1688" loading="lazy" alt="$30 entered: the interest section is striped, with Never paid off and Below your $48.37 minimum"><figcaption>Too low: it never pays off, and a late fee may apply.</figcaption></figure>
@@ -199,9 +206,9 @@
         <thead><tr><th scope="col">checked</th><th scope="col">result</th></tr></thead>
         <tbody>
           <tr><td>Sliding, dragging popups, Tab and Escape, in simulated Chrome</td><td>Pass</td></tr>
-          <tr><td>A slide that gets interrupted</td><td>Found a bug: it could have paid. Fixed, so it now cancels</td></tr>
-          <tr><td>The calendar on a 320-pixel screen</td><td>Found a bug: it ran off the edge. Fixed</td></tr>
-          <tr><td>The phone keypad covering the Other box and its button</td><td>Found a problem and fixed it: both now stay above a simulated keypad</td></tr>
+          <tr><td>A slide that gets interrupted</td><td>Claude's tests found a bug: it could have paid. Fixed, so it now cancels</td></tr>
+          <tr><td>The calendar on a 320-pixel screen</td><td>Claude's tests found a bug: it ran off the edge. Fixed</td></tr>
+          <tr><td>The phone keypad covering the Other box and its button</td><td>I asked about it; Claude found the problem and fixed it. Both now stay above a simulated keypad</td></tr>
           <tr><td>A real phone, and a screen reader</td><td>Not tested yet</td></tr>
           <tr><td>Whether people understand the cost, or pay differently</td><td>Not tested yet</td></tr>
         </tbody>

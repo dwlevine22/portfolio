@@ -27,7 +27,7 @@
   <div class="cs-head">
     <a class="crumb mono" href="/projects">← ~/projects</a>
     <h1>Game Day</h1>
-    <p class="lede">Fans couldn't tell where fellow fans were watching the game. I designed and shipped Game Day, a live web app that shows how many fans of your team are at each spot nearby.</p>
+    <p class="lede">Fans couldn't tell where fellow fans were watching the game. I designed Game Day, a live web app built with Claude Code, that shows how many fans of your team are at each spot nearby.</p>
     <div class="btns">
       <a class="btn" href="https://gameday.davidlevine.dev/" target="_blank" rel="noopener">Open Game Day <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
     </div>
@@ -39,10 +39,16 @@
     </dl>
     <div class="cards glance">
       <div class="card"><span class="mono">// the problem</span><p>Fans can't easily tell where fellow fans are watching the game.</p></div>
-      <div class="card"><span class="mono">// what I did</span><p>Built first, logged every assumption, compared 4 navigation concepts, and ran a heuristic review.</p></div>
-      <div class="card"><span class="mono">// outcome so far</span><p>A live app anyone can use, with 11 usability problems fixed. Testing with fans is next.</p></div>
+      <div class="card"><span class="mono">// what I did</span><p>Set the brief, made the design decisions, and chose between 4 navigation concepts that Claude built.</p></div>
+      <div class="card"><span class="mono">// outcome so far</span><p>A live app anyone can use. Claude's heuristic review fixed 11 problems. Testing with fans is next.</p></div>
     </div>
   </div>
+
+    <h2 class="who-h">Who did what</h2>
+    <div class="cards who">
+      <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>The feature and layout decisions, made through rounds of feedback, such as start times instead of a countdown, the Games step and the check-in flow</li><li>Choosing between the concepts Claude built, and combining the parts I liked into the final navigation</li><li>Trying each version, gathering informal feedback from two people who used it, and deploying the site</li><li>"What I learned", in my own words</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the four navigation concepts as working pages</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log, the principles and the design documentation from my decisions</li><li>Ran the contrast checks and automated tests, and drafted this case study, which I reviewed</li></ul></div>
+    </div>
 
   <figure class="cs-hero">
     <img src="/images/game-day/spots.jpg" width="1280" height="800" alt="Game Day's Spots step: a Team, Games, Spots step bar, the live New England vs Philadelphia game, and Where the fans are with a list of spots and their fan counts beside a map of Somerville">
@@ -80,18 +86,18 @@
     <h2 id="research-h">No interviews yet. Here's what I used instead.</h2>
     <p><strong>Why no formal research:</strong> Game Day started as a prototype I wanted working in about two days, with no time to recruit and interview fans. So I went straight into building with Claude Code and kept it honest in other ways.</p>
     <ol class="steps" aria-label="Process">
-      <li><b>Assume</b><span>Log each assumption and the decision it drives.</span></li>
-      <li><b>Build</b><span>A working prototype, one feature at a time.</span></li>
-      <li><b>Evaluate</b><span>A heuristic review of every screen.</span></li>
-      <li><b>Listen</b><span>Informal feedback from someone using it.</span></li>
-      <li><b>Compare</b><span>Competing concepts, built for real.</span></li>
-      <li><b>Refine</b><span>Small changes, each with a reason.</span></li>
+      <li><b>Assume</b><span>Claude logged the assumption behind each decision.</span></li>
+      <li><b>Build</b><span>Claude built it one feature at a time, from my requests.</span></li>
+      <li><b>Evaluate</b><span>At my request, Claude reviewed every screen against usability heuristics.</span></li>
+      <li><b>Listen</b><span>Informal feedback from two people who tried it.</span></li>
+      <li><b>Compare</b><span>Claude built competing concepts; I chose between them.</span></li>
+      <li><b>Refine</b><span>My small changes, each with a reason.</span></li>
     </ol>
     <h3>The insight that shaped the design</h3>
-    <p class="big-quote">A tester found the single long page tiring: teams at the top, spots far below.</p>
+    <p class="big-quote">Someone who tried an early version found the single long page tiring: teams at the top, spots far below.</p>
     <p>Changing your mind meant scrolling up and down. That one comment led to the step-by-step navigation in <a href="#iteration">Ideation</a>.</p>
     <h3>Assumptions log: research I owe</h3>
-    <p>Every decision rests on an assumption, each ready to check in the first usability test.</p>
+    <p>Claude wrote down the assumption behind each of my decisions, so each one is ready to check in the first usability test.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">assumption</th><th scope="col">decision</th><th scope="col">how to test it</th></tr></thead>
@@ -108,6 +114,7 @@
   <section class="chapter" id="principles" aria-labelledby="principles-h">
     <span class="mono">03 · design principles</span>
     <h2 id="principles-h">Five principles settled most arguments.</h2>
+    <p>Claude summed up my decisions as these principles, and I used them to settle later choices.</p>
     <div class="cards">
       <div class="card"><b>Value before sign-up</b><p>Browse freely. Sign up only to check in or review.</p></div>
       <div class="card"><b>Honest numbers</b><p>One check-in per person per game, gone when it ends.</p></div>
@@ -120,7 +127,7 @@
   <section class="chapter" id="iteration" aria-labelledby="iteration-h">
     <span class="mono">04 · ideation &amp; decisions</span>
     <h2 id="iteration-h">Four navigation concepts, built for real.</h2>
-    <p><strong>Why:</strong> the tester who found the long page tiring (see <a href="#research">Research</a>).</p>
+    <p><strong>Why:</strong> the feedback about the long page (see <a href="#research">Research</a>). Claude built each concept as working pages; I chose what to keep.</p>
     <p><strong>Every concept had to:</strong> show which step you're on, make going back easy, and require a team before showing spots.</p>
     <figure>
       <img src="/images/game-day/concepts.jpg" width="1280" height="900" loading="lazy" alt="Game Day's design concepts page: a card for each concept with a sketch of its layout, its strengths and what to watch out for">
@@ -167,12 +174,12 @@
     <h3>Small changes, each with a reason</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">change</th><th scope="col">why</th></tr></thead>
+        <thead><tr><th scope="col">my change</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>"Bars" renamed "Spots"</td><td>Fans under 21 watch games too</td></tr>
+          <tr><td>"Bars" renamed</td><td>Fans under 21 watch games too. Claude suggested "Spots"</td></tr>
           <tr><td>One cue to move on: the fade-in button</td><td>A highlighted step competed with it</td></tr>
-          <tr><td>Game card cut to half its height</td><td>The map now shows without scrolling</td></tr>
-          <tr><td>Start time instead of a countdown</td><td>Fans plan around kickoff; a ticking clock added motion, not meaning</td></tr>
+          <tr><td>A smaller game card</td><td>It took up too much room. Now the map shows without scrolling</td></tr>
+          <tr><td>Start time instead of a countdown</td><td>The time people plan around</td></tr>
         </tbody>
       </table>
     </div>
@@ -254,7 +261,7 @@
     </div>
 
     <h3>Edge and error states</h3>
-    <p>Each one says what happened and what to do next.</p>
+    <p>Each one says what happened and what to do next. Most of these came from Claude's heuristic review.</p>
     <div class="shots">
       <figure><img src="/images/game-day/state-load-error.jpg" width="1800" height="700" loading="lazy" alt="Spots step with a warning: We couldn't load the fan counts. The numbers below may be out of date, with a Try again button"><figcaption>Counts fail to load: the page still works, with a warning and Try again.</figcaption></figure>
       <figure><img src="/images/game-day/state-no-teams.jpg" width="1800" height="700" loading="lazy" alt="Team search for Honolulu showing: No teams match Honolulu"><figcaption>No search results: it repeats what you typed.</figcaption></figure>
@@ -271,6 +278,7 @@
     </div>
 
     <h3 id="accessibility">Accessibility: WCAG 2.1 AA from the first draft</h3>
+    <p>I made WCAG 2.1 AA a requirement from the start. Claude built to it and ran the checks.</p>
     <div class="cards">
       <div class="card"><b>Contrast tested in code</b><p>4.5:1 for text and 3:1 for icons, in dark and light mode.</p></div>
       <div class="card"><b>Never color alone</b><p>Status and errors always have an icon and words.</p></div>
@@ -283,10 +291,10 @@
 
   <section class="chapter" id="evaluation" aria-labelledby="evaluation-h">
     <span class="mono">06 · evaluation</span>
-    <h2 id="evaluation-h">No users yet, so I ran a heuristic review.</h2>
-    <p>I walked every flow as a new visitor, a returning fan and a keyboard-only user, against Nielsen's 10 usability heuristics.</p>
+    <h2 id="evaluation-h">No users yet, so I asked Claude for a heuristic review.</h2>
+    <p>At my request, Claude walked every flow as a new visitor, a returning fan and a keyboard-only user, checked it against Nielsen's 10 usability heuristics, and fixed what it found.</p>
     <div class="stats">
-      <div class="stat"><b>11</b><span>usability problems found and fixed</span></div>
+      <div class="stat"><b>11</b><span>usability problems Claude found and fixed</span></div>
       <div class="stat"><b>3</b><span>user roles walked through every flow</span></div>
       <div class="stat"><b>320px</b><span>narrowest screen every layout holds at</span></div>
     </div>
@@ -310,7 +318,7 @@
     <p>Game Day runs on Google Cloud with real accounts, check-ins and reviews in a real neighborhood (Somerville, MA), and 600 simulated fans so it never feels empty. What it doesn't have yet is evidence from real fans.</p>
     <div class="stats">
       <div class="stat"><b>4</b><span>navigation concepts built and compared</span></div>
-      <div class="stat"><b>11</b><span>usability problems fixed</span></div>
+      <div class="stat"><b>11</b><span>usability problems fixed by Claude</span></div>
     </div>
     <h3>What's next</h3>
     <ul>
