@@ -134,7 +134,7 @@
       <figure><img src="/images/card/first-cost.jpg" width="780" height="1688" loading="lazy" alt="First build: $250 selected, with a one-row table showing the time to pay off and the total"><figcaption>First build · One row for the amount you chose.</figcaption></figure>
     </div>
     <h3>Round 2: show it instead</h3>
-    <p>I replaced those lines with a total payment calculator, and then made the calculator the amount screen itself. Claude pointed out that a separate calculator would be easy to skip. It borrows the bar people know from checking phone storage: your payment, the balance that's left, and the interest added along the way.</p>
+    <p>I replaced those lines with a total payment calculator, and then made the calculator the amount screen itself. It borrows the bar people know from checking phone storage: your payment, the balance that's left, and the interest added along the way.</p>
     <div class="phones flow">
       <figure><img src="/images/card/amount-empty.jpg" width="780" height="1688" loading="lazy" alt="Select amount, final: an empty bar that says Choose an amount to see your total, four amount cards and an Other field"><figcaption>Nothing is preselected.</figcaption></figure>
       <figure><img src="/images/card/amount-minimum.jpg" width="780" height="1688" loading="lazy" alt="The minimum selected: interest takes up more than half of the bar, and the total is $4,312.27 over 11 years, 1 month"><figcaption>The minimum: more interest than balance.</figcaption></figure>
@@ -144,18 +144,28 @@
     <h3>Why the minimum stays</h3>
     <p>The research could be read as a reason to hide the minimum. I'm keeping it, so people know the least they need to pay right then and there. I'd rather show how paying only the minimum affects the total over time than take the option away. The choice stays with them.</p>
 
+    <h3>Where I redirected Claude</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
+        <tbody>
+          <tr><td>A cost line under every option</td><td>The total payment calculator, then the calculator as the amount screen</td><td>My sketches moved the cost into one bar</td></tr>
+          <tr><td>A table comparing three ways to pay</td><td>Only the amount you chose</td><td>The numbers inside will speak for themselves</td></tr>
+          <tr><td>Buttons for Today, Due date and Other date</td><td>Today by default, plus a scrollable calendar with the due date marked</td><td>My sketch had a calendar, with the due date marked for reference</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3>What changed, and why</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">first idea</th><th scope="col">now</th><th scope="col">why</th></tr></thead>
         <tbody>
           <tr><td>Date before amount</td><td>Amount first</td><td>Claude pointed out the odd order. I agreed: how much to pay matters more</td></tr>
-          <tr><td>A cost line under every option</td><td>One bar that updates with your choice</td><td>My sketches traded the lines for one bar</td></tr>
           <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
-          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>Claude's change, so the math matches my bar. The estimates changed between rounds</td></tr>
+          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>So the math matches my bar. The estimates changed between rounds</td></tr>
           <tr><td>A three-row comparison table</td><td>Only the amount you chose</td><td>The numbers speak for themselves</td></tr>
           <tr><td>Other amount on a separate screen</td><td>Typed right in the list</td><td>No extra screen, and the decimal point fills in by itself</td></tr>
-          <tr><td>Buttons for picking a date</td><td>Today, plus a scrollable calendar</td><td>Claude added the buttons; my sketch had a calendar, with the due date marked</td></tr>
           <tr><td>Removing one preset amount</td><td>Keeping all four</td><td>People keep the choices they know, and pick one in two taps once the popup is open</td></tr>
           <tr><td>A Capital One redesign, start to finish</td><td>A hybrid: the case study names the product, the demo is unbranded</td><td>Claude's suggestion, which I chose: a working copy of a real bank's screen could be mistaken for the bank's own</td></tr>
         </tbody>

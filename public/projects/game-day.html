@@ -171,13 +171,27 @@
       <figure><img src="/images/game-day/team.jpg" width="1280" height="800" loading="lazy" alt="The live Team step: a Team, Games, Spots step bar, team search with My teams and sport filters, and a See Foghorns games button"></figure>
     </article>
 
+    <h3>Where I redirected Claude</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
+        <tbody>
+          <tr><td>A ticking countdown to kickoff</td><td>The start time</td><td>I preferred showing when the game starts</td></tr>
+          <tr><td>A tab bar at the bottom of the screen</td><td>Standard web navigation</td><td>It needs to work on large and small screens</td></tr>
+          <tr><td>Three navigation concepts</td><td>Concept D: A's progress line, B's sticky bar, and my fade-in button</td><td>I liked parts of A and B, and added my own idea</td></tr>
+          <tr><td>A highlighted next step plus the button</td><td>Only the fade-in button</td><td>One clear cue to move on</td></tr>
+          <tr><td>The next game picked automatically</td><td>A Games step</td><td>People may plan for a later game, not only the next one</td></tr>
+          <tr><td>New accounts starting with favorite teams</td><td>No favorites until people pick them</td><td>They're the person's own choice</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3>Small changes, each with a reason</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">my change</th><th scope="col">why</th></tr></thead>
         <tbody>
           <tr><td>"Bars" renamed</td><td>Fans under 21 watch games too. Claude suggested "Spots"</td></tr>
-          <tr><td>One cue to move on: the fade-in button</td><td>A highlighted step competed with it</td></tr>
           <tr><td>A smaller game card</td><td>It took up too much room. Now the map shows without scrolling</td></tr>
           <tr><td>Start time instead of a countdown</td><td>The time people plan around</td></tr>
         </tbody>
@@ -269,13 +283,8 @@
     </div>
 
     <h3>Design system</h3>
-    <p>One orange brand color runs through a contrast engine that works out a version for text, edges and fills that passes WCAG, in dark and light mode. Two shared button styles are used 58 times across the app.</p>
-    <p>Afterward, Claude audited every screen and pulled the styles into a small design system:</p>
-    <div class="stats">
-      <div class="stat"><b>12 → 7</b><span>text sizes became 7 named styles</span></div>
-      <div class="stat"><b>42 → 8</b><span>padding values became an 8-step spacing scale</span></div>
-      <div class="stat"><b>7 → 5</b><span>corner radii became 5 named ones</span></div>
-    </div>
+    <p>One orange brand color runs through a contrast engine that works out a version for text, edges and fills that passes WCAG, in dark and light mode.</p>
+    <p>Afterward, Claude audited every screen and pulled the styles into a small design system.</p>
 
     <h3 id="accessibility">Accessibility: WCAG 2.1 AA from the first draft</h3>
     <p>I made WCAG 2.1 AA a requirement from the start. Claude built to it and ran the checks.</p>
@@ -316,10 +325,6 @@
     <span class="mono">07 · outcome &amp; reflection</span>
     <h2 id="outcome-h">Live and reviewed. Not yet tested with fans.</h2>
     <p>Game Day runs on Google Cloud with real accounts, check-ins and reviews in a real neighborhood (Somerville, MA), and 600 simulated fans so it never feels empty. What it doesn't have yet is evidence from real fans.</p>
-    <div class="stats">
-      <div class="stat"><b>4</b><span>navigation concepts built and compared</span></div>
-      <div class="stat"><b>11</b><span>usability problems fixed by Claude</span></div>
-    </div>
     <h3>What's next</h3>
     <ul>
       <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log.</li>
