@@ -73,7 +73,9 @@
   <section class="chapter" id="problem" aria-labelledby="problem-h">
     <span class="mono">01 · problem &amp; context</span>
     <h2 id="problem-h">The cost is on the statement. The choice is somewhere else.</h2>
-    <p>I captured the payment screens of my own Capital One app and my January 2026 statement, and reviewed them with Claude. The statement says how long paying only the minimum takes and what it adds up to. The two app screens where I'd pick an amount didn't show any cost.</p>
+    <p>I captured the payment screens of my own Capital One app and my January 2026 statement, then wrote down my first impressions:</p>
+    <blockquote class="voice"><p>“I am a big fan of the simple yet clean layout of the Capital One app. It isn't flashy at all, which makes it super easy to read and use. The contrast on the screen makes everything else legible too. Due to the simplicity, the buttons don't need many details to communicate that it's a button, simply a different font weight, color, and an icon. I also like slide to pay as it helps prevent an accidental click.”</p></blockquote>
+    <p>Reviewing the same screens with Claude added the gap: the statement says how long paying only the minimum takes and what it adds up to, but the two app screens where I'd pick an amount don't show any cost.</p>
     <div class="evidence">
       <figure><img src="/images/card/statement.jpg" width="750" height="476" loading="lazy" alt="The statement's Payment Information box: a Minimum Payment Warning and a one-row table saying how long paying only the minimum takes and the estimated total, with my numbers blacked out"><figcaption>The statement: what paying only the minimum takes and adds up to. My numbers are covered.</figcaption></figure>
       <figure><img src="/images/card/before-select.jpg" width="772" height="1676" loading="lazy" alt="Capital One's Select amount screen: four amounts, covered, labeled Last statement balance, Current balance, Last posted payment and Minimum payment, with Other amount and About payment options, and no cost shown"><figcaption>Capital One's Select amount: no cost beside any option.</figcaption></figure>
@@ -84,8 +86,8 @@
       <div class="card"><span class="mono">// why it's hard for a bank</span><p>Interest is income. A design that helps customers pay less of it needs a reason the bank would want it, such as trust.</p></div>
     </div>
     <p class="note mono">A proto-persona: assumed, not yet checked with real cardholders.</p>
-    <h3>What works already</h3>
-    <p>I kept a lot on purpose. The layout is simple and easy to read, contrast is strong, nothing is preselected, and Slide to pay helps prevent accidental payments.</p>
+    <h3>What I kept, and why</h3>
+    <p>Those first impressions became the list of things to keep: the plain layout that's easy to read, the strong contrast, buttons that need only weight, color and an icon, and Slide to pay, so nobody pays by accident.</p>
     <h3>What I changed</h3>
     <div class="pair-lists">
       <div><span class="mono">before · Capital One's order</span>
@@ -112,9 +114,9 @@
         </tbody>
       </table>
     </div>
-    <h3>The insight that shaped the design</h3>
-    <p class="big-quote">The cost exists. It just isn't where the decision happens.</p>
-    <p>Claude drew this from our review of my screenshots, and it's the bet the project rests on, not a proven fix. Studies of cost warnings found small effects, so this needs a real test before I'd claim it helps.</p>
+    <h3>The idea the design is built on</h3>
+    <p class="big-quote">“Similar to what's on the [statement], but now it is right under the amount people plan on spending.”</p>
+    <p>That's how I described my first sketch. The cost already exists on the statement, so I moved it to the moment of choice. It's a bet, not a proven fix: studies of cost warnings found small effects, so this needs a real test before I'd claim it helps.</p>
   </section>
 
   <section class="chapter" id="ideation" aria-labelledby="ideation-h">
@@ -161,12 +163,12 @@
       <table>
         <thead><tr><th scope="col">first idea</th><th scope="col">now</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>Date before amount</td><td>Amount first</td><td>Claude pointed out the odd order. I agreed: how much to pay matters more</td></tr>
-          <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
-          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>So the math matches my bar. The estimates changed between rounds</td></tr>
-          <tr><td>A three-row comparison table</td><td>Only the amount you chose</td><td>The numbers speak for themselves</td></tr>
+          <tr><td>Checking the balance on another screen</td><td>The balance next to Pay to</td><td>So people don't have to go back and check it</td></tr>
           <tr><td>Other amount on a separate screen</td><td>Typed right in the list</td><td>No extra screen, and the decimal point fills in by itself</td></tr>
           <tr><td>Removing one preset amount</td><td>Keeping all four</td><td>People keep the choices they know, and pick one in two taps once the popup is open</td></tr>
+          <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
+          <tr><td>Date before amount</td><td>Amount first</td><td>How much to pay matters more than when. Claude flagged the order; I agreed and sketched it</td></tr>
+          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>So the math matches my bar. The estimates changed between rounds</td></tr>
           <tr><td>A Capital One redesign, start to finish</td><td>A hybrid: the case study names the product, the demo is unbranded</td><td>Claude's suggestion, which I chose: a working copy of a real bank's screen could be mistaken for the bank's own</td></tr>
         </tbody>
       </table>
