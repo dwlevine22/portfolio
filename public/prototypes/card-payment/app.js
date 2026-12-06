@@ -12,8 +12,10 @@
     currentBalance: 1840.68,
     statementBalance: 1612.40,
     lastPayment: 250.00,
-    minimum: 48.37,
-    apr: 0.24,
+    // Usual formula: 1% of the statement balance plus interest charged, at least $25. Last month was
+    // paid in full, so no interest was charged and 1% ($16.12) is below the floor.
+    minimum: 25.00,
+    apr: 0.2236, // US average for accounts charged interest, Federal Reserve G.19, Q3 2026 (preliminary)
     lateFee: 40,
     dueDate: addDays(today, 6),
     // True only if the previous statement was paid in full. Without a grace period, interest
@@ -35,6 +37,7 @@
   const money0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const fmt = (n) => money.format(n);
   const fmt0 = (n) => money0.format(n);
+  const fmtRate = (r) => `${+(r * 100).toFixed(2)}%`; // 0.2236 → 22.36%
   const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
   function duration(months) {
@@ -80,12 +83,6 @@
     return { kind: proj.never ? 'never' : 'interest', amount, source, proj, isMinimum, belowMin };
   }
 
-  // ---------- Icons ----------
-  const ICON = {
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>',
-  };
-
   // What to say about interest when at least the statement balance is paid.
   // "No interest" is only true with a grace period AND an on-time payment.
   function interestNote() {
@@ -97,42 +94,6 @@
       return { tone: 'warn', text: 'You carried a balance from an earlier statement, so some interest may still appear on your next one.' };
     }
     return { tone: 'good', text: `Pay by ${due} and you won't be charged interest on the purchases this covers.` };
-  }
-
-  // Full explanation shown under the amount on the main screen
-  function costHTML(a) {
-    const B = fmt(ACCOUNT.currentBalance);
-    if (a.kind === 'payoff' || a.kind === 'nointerest') {
-      const note = interestNote();
-      const rest = ACCOUNT.currentBalance - a.amount;
-      const lead = a.kind === 'payoff' ? 'This pays your current balance. ' : '';
-      const extra = rest > 0.005 ? ` The remaining ${fmt(rest)} is newer purchases, due on your next statement.` : '';
-      return callout(note.tone, note.tone === 'good' ? ICON.check : ICON.alert, lead + note.text + extra);
-    }
-
-    let html = '';
-    if (a.belowMin) {
-      html += callout('warn', ICON.alert,
-        `This is less than your ${fmt(ACCOUNT.minimum)} minimum due ${fmtDate(ACCOUNT.dueDate)}. You may be charged a late fee of up to ${fmt0(ACCOUNT.lateFee)}.`);
-    }
-    // Short intro, then one row for the chosen amount (modeled on the statement's warning table)
-    html += a.isMinimum
-      ? `<p>If you only pay the minimum each month and make no new purchases, here's what paying off ${B} would look like:</p>`
-      : `<p>If you pay this amount each month and make no new purchases, here's what paying off ${B} would look like:</p>`;
-
-    html += `<table class="cost-table">
-      <caption>Estimate at ${Math.round(ACCOUNT.apr * 100)}% APR.</caption>
-      <thead><tr><th scope="col">Pay each month</th><th scope="col">Paid off in</th><th scope="col">Total you'll pay</th></tr></thead>
-      <tbody><tr>
-        <td>${a.isMinimum ? 'Only the minimum' : fmt(a.amount)}</td>
-        <td>${a.proj.never ? 'Never' : duration(a.proj.months)}</td>
-        <td>${a.proj.never ? 'Keeps growing' : fmt0(a.proj.total)}</td>
-      </tr></tbody>
-    </table>`;
-    return html;
-  }
-  function callout(tone, icon, text) {
-    return `<div class="callout callout-${tone}">${icon}<p>${text}</p></div>`;
   }
 
   // ---------- Elements ----------
@@ -149,8 +110,6 @@
   const useAmount = $('use-amount');
   const amountValue = $('amount-value');
   const amountSource = $('amount-source');
-  const costWrap = $('cost-wrap');
-  const cost = $('cost');
   const slider = $('slider');
   const handle = $('slider-handle');
   const sliderText = $('slider-text');
@@ -162,8 +121,8 @@
   $('card-due').textContent = `${fmt(ACCOUNT.minimum)} minimum due ${fmtDate(ACCOUNT.dueDate)}`;
   $('card-balance').textContent = fmt(ACCOUNT.currentBalance);
   $('from-name').textContent = ACCOUNT.from;
-  $('calc-apr').textContent = `${Math.round(ACCOUNT.apr * 100)}%`;
-  $('apr-text').textContent = `${Math.round(ACCOUNT.apr * 100)}%`;
+  $('calc-apr').textContent = fmtRate(ACCOUNT.apr);
+  $('apr-text').textContent = fmtRate(ACCOUNT.apr);
 
   // ---------- Select amount ----------
   // `draft` is what's picked in the popup. Nothing changes on the payment screen
@@ -289,16 +248,24 @@
 
   // ---------- Calculator ----------
   // payment + remaining balance + estimated interest = total
+  // payment + remaining balance + estimated interest (+ late fee) = total
   function breakdown(a) {
     const rest = Math.max(0, Math.round((ACCOUNT.currentBalance - a.amount) * 100) / 100);
-    if (a.kind === 'payoff') return { pay: ACCOUNT.currentBalance, rest: 0, interest: 0, months: 1 };
+    const late = !!state.date && state.date > ACCOUNT.dueDate;
+    // A late payment, or less than the minimum, brings the late fee.
+    const fee = late || a.belowMin ? ACCOUNT.lateFee : 0;
+    // Paying after the due date also ends the interest-free period: about a month of interest
+    // on the statement balance (an estimate; banks charge it daily from each purchase).
+    const lostGrace = late && ACCOUNT.hasGracePeriod ? Math.round(ACCOUNT.statementBalance * monthlyRate * 100) / 100 : 0;
+    const cents = (n) => Math.round(n * 100) / 100;
+    if (a.kind === 'payoff') return { pay: ACCOUNT.currentBalance, rest: 0, interest: lostGrace, fee, months: 1 };
     if (a.kind === 'nointerest') {
-      if (interestNote().tone === 'good') return { pay: a.amount, rest, interest: 0, months: 2 };
+      if (interestNote().tone === 'good') return { pay: a.amount, rest, interest: 0, fee, months: 2 };
       const pr = project(ACCOUNT.currentBalance, a.amount);
-      return { pay: a.amount, rest, interest: Math.round(pr.interest * 100) / 100, months: pr.months };
+      return { pay: a.amount, rest, interest: cents(pr.interest + lostGrace), fee, months: pr.months };
     }
-    if (a.kind === 'never') return { pay: a.amount, rest, interest: null, months: null };
-    return { pay: a.amount, rest, interest: Math.round(a.proj.interest * 100) / 100, months: a.proj.months };
+    if (a.kind === 'never') return { pay: a.amount, rest, interest: null, fee, months: null };
+    return { pay: a.amount, rest, interest: cents(a.proj.interest), fee, months: a.proj.months };
   }
 
   function basisText(a) {
@@ -362,31 +329,35 @@
       const d = breakdown(a);
       const never = d.interest == null;
       // With no end date there's no real share to draw, so interest takes a striped half of the bar.
-      const total = never ? (d.pay + d.rest) * 2 : d.pay + d.rest + d.interest;
+      const extra = never ? null : d.interest + d.fee; // the orange section: interest, plus any late fee
+      const total = never ? (d.pay + d.rest) * 2 : d.pay + d.rest + extra;
       showBar(() => {
         setSeg('seg-pay', d.pay / total * 100);
         setSeg('seg-rest', d.rest / total * 100);
-        setSeg('seg-int', (never ? total / 2 : d.interest) / total * 100);
+        setSeg('seg-int', (never ? total / 2 : extra) / total * 100);
       });
+      $('name-int').textContent = d.fee && !never ? 'Interest + fee' : 'Est. interest';
       segInt.classList.toggle('is-growing', never);
       $('num-pay').textContent = fmt(d.pay);
       $('num-rest').textContent = fmt(d.rest);
-      $('num-int').textContent = never ? 'Growing' : fmt(d.interest);
+      $('num-int').textContent = never ? 'Growing' : fmt(extra);
       box.classList.toggle('is-bad', never);
       $('total').textContent = never ? 'Never paid off' : `Total: ${fmt(total)}`;
       $('over').textContent = never ? 'Interest outpaces this payment'
         : d.months === 1 ? 'in 1 payment' : `over ${duration(d.months)}`;
       basis.textContent = basisText(a);
-      if (a.kind === 'payoff' || a.kind === 'nointerest') {
-        const good = interestNote().tone === 'good';
-        const due = fmtDate(ACCOUNT.dueDate);
-        if (!good) basis.textContent = state.date > ACCOUNT.dueDate ? `paid after ${due}, so interest may be added`
-          : 'some interest may still be added';
-        if (!good) basis.classList.add('is-warn');
-      } else if (a.belowMin) {
-        otherHint.textContent = `Below your ${fmt(ACCOUNT.minimum)} minimum. A late fee may apply.`;
+      const due = fmtDate(ACCOUNT.dueDate);
+      if (state.date > ACCOUNT.dueDate) {
+        basis.textContent = `paid after ${due}: includes a ${fmt0(ACCOUNT.lateFee)} late fee`;
+        basis.classList.add('is-warn');
+      } else if (a.kind === 'payoff' || a.kind === 'nointerest') {
+        if (interestNote().tone !== 'good') { basis.textContent = 'some interest may still be added'; basis.classList.add('is-warn'); }
       }
-      spoken = `${$('total').textContent} ${$('over').textContent}, ${basis.textContent}. Payment ${fmt(d.pay)}, remaining balance ${fmt(d.rest)}, estimated interest ${$('num-int').textContent}.`;
+      if (a.belowMin && !never && !(state.date > ACCOUNT.dueDate)) basis.textContent += ` · includes a ${fmt0(ACCOUNT.lateFee)} late fee`;
+      if (a.belowMin) {
+        otherHint.textContent = `Below your ${fmt(ACCOUNT.minimum)} minimum, so a late fee applies.`;
+      }
+      spoken = `${$('total').textContent} ${$('over').textContent}, ${basis.textContent}. Payment ${fmt(d.pay)}, remaining balance ${fmt(d.rest)}, ${$('name-int').textContent.toLowerCase()} ${$('num-int').textContent}.`;
     }
     clearTimeout(liveTimer); // wait for typing to pause before announcing
     liveTimer = setTimeout(() => { $('calc-live').textContent = spoken; }, 600);
@@ -409,16 +380,7 @@
     amountValue.classList.add('amount-value-pop');
     amountSource.textContent = label;
     amountSource.hidden = false;
-    renderCost();
-    costWrap.classList.add('is-open');
     updateSlider();
-  }
-
-  function renderCost() {
-    const html = costHTML(analyze(state.amount, state.source));
-    if (cost.dataset.html === html) return; // don't re-announce the same thing
-    cost.dataset.html = html;
-    cost.innerHTML = html;
   }
 
   // ---------- Bottom sheets: open/close (slide up / slide down) ----------
@@ -570,7 +532,6 @@
       : late ? `After your ${fmtDate(ACCOUNT.dueDate)} due date. You may be charged a late fee of up to ${fmt0(ACCOUNT.lateFee)}.`
       : `Due ${fmtDate(ACCOUNT.dueDate)}`;
     dateSub.classList.toggle('is-warn', late);
-    if (state.amount != null) renderCost(); // the interest message depends on the date
     updateSlider();
   }
 
@@ -580,7 +541,7 @@
     slider.classList.toggle('is-disabled', !ready);
     handle.disabled = !ready;
     if (ready) {
-      slideHint.textContent = `Pays ${fmt(state.amount)} on ${fmtDate(state.date)}`;
+      slideHint.textContent = ''; // the amount and date are right above
       handle.setAttribute('aria-label', `Slide to pay ${fmt(state.amount)} on ${fmtDate(state.date)}. Or press Enter to pay.`);
       // restart the nudge so people notice it's ready
       handle.style.animation = 'none'; void handle.offsetWidth; handle.style.animation = '';
@@ -674,8 +635,6 @@
     setOther(0); showOtherError(''); setDraft(null, null);
     amountValue.textContent = 'Select amount'; amountValue.classList.add('link');
     amountSource.hidden = true;
-    costWrap.classList.remove('is-open');
-    setTimeout(() => { if (!costWrap.classList.contains('is-open')) { cost.innerHTML = ''; cost.dataset.html = ''; } }, 400);
     setDate(today);
     window.resetSlider();
     updateSlider();

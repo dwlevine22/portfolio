@@ -45,21 +45,14 @@
           </button>
 
           <!-- Payment amount -->
-          <div class="amount-block">
-            <button class="row row-btn" type="button" id="open-amount" aria-haspopup="dialog">
-              <span class="row-main">
-                <span class="row-label">Payment amount</span>
-                <span class="row-value link" id="amount-value">Select amount</span>
-                <span class="row-sub" id="amount-source" hidden></span>
-              </span>
-              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-            <div class="cost-wrap" id="cost-wrap">
-              <div class="cost-inner">
-                <div class="cost" id="cost" aria-live="polite"></div>
-              </div>
-            </div>
-          </div>
+          <button class="row row-btn" type="button" id="open-amount" aria-haspopup="dialog">
+            <span class="row-main">
+              <span class="row-label">Payment amount</span>
+              <span class="row-value link" id="amount-value">Select amount</span>
+              <span class="row-sub" id="amount-source" hidden></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
 
           <!-- Pay date -->
           <button class="row row-btn" type="button" id="open-date" aria-haspopup="dialog">
@@ -127,7 +120,7 @@
           <div class="calc-labels">
             <p class="calc-part"><i class="key key-pay" aria-hidden="true"></i><span class="calc-name">Payment</span><span class="calc-num" id="num-pay"></span></p>
             <p class="calc-part"><i class="key key-rest" aria-hidden="true"></i><span class="calc-name">Remaining balance</span><span class="calc-num" id="num-rest"></span></p>
-            <p class="calc-part"><i class="key key-int" aria-hidden="true"></i><span class="calc-name">Est. interest</span><span class="calc-num" id="num-int"></span></p>
+            <p class="calc-part"><i class="key key-int" aria-hidden="true"></i><span class="calc-name" id="name-int">Est. interest</span><span class="calc-num" id="num-int"></span></p>
             <p class="calc-part calc-part-apr"><span class="calc-name">APR</span><span class="calc-num" id="calc-apr"></span></p>
           </div>
           <div class="calc-total" id="calc-total">
@@ -167,7 +160,7 @@
                 <dt>Minimum payment</dt>
                 <dd>The least you can pay to avoid a late fee. You'll be charged interest on whatever you don't pay.</dd>
                 <dt>About these estimates</dt>
-                <dd>They assume no new purchases and the same APR until the balance is paid off.</dd>
+                <dd>They assume no new purchases and the same APR until the balance is paid off. Paying after the due date, or less than the minimum, adds the late fee. A late payment also loses the interest-free period, so about a month of interest is added.</dd>
               </dl>
             </div>
           </div>

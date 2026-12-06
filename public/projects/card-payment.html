@@ -53,7 +53,7 @@
     <a class="still" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank."><img src="/images/card/amount-250.jpg" width="780" height="1688" alt="Open the prototype: Select amount, with $250 chosen and a bar showing payment, remaining balance and interest"></a>
     <div>
       <h2 id="proto-h">Try it</h2>
-      <p>Tap Select amount, then compare the minimum with a bigger payment. Try $30 in Other, too.</p>
+      <p>Tap Select amount, then compare the minimum with a bigger payment. Try $30 in Other, too: it's above the minimum, but it never pays off.</p>
       <div class="btns"><a class="btn" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank.">Try the prototype <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
@@ -139,8 +139,8 @@
     <p>I replaced those lines with a total payment calculator, and then made the calculator the amount screen itself. It borrows the bar people know from checking phone storage: your payment, the balance that's left, and the interest added along the way.</p>
     <div class="phones flow">
       <figure><img src="/images/card/amount-empty.jpg" width="780" height="1688" loading="lazy" alt="Select amount, final: an empty bar that says Choose an amount to see your total, four amount cards and an Other field"><figcaption>Nothing is preselected.</figcaption></figure>
-      <figure><img src="/images/card/amount-minimum.jpg" width="780" height="1688" loading="lazy" alt="The minimum selected: interest takes up more than half of the bar, and the total is $4,312.27 over 11 years, 1 month"><figcaption>The minimum: more interest than balance.</figcaption></figure>
-      <figure><img src="/images/card/amount-250.jpg" width="780" height="1688" loading="lazy" alt="$250 selected: a small slice of interest, and a total of $1,968.62 over 8 months"><figcaption>$250 a month: 8 months instead of 11 years.</figcaption></figure>
+      <figure><img src="/images/card/amount-minimum.jpg" width="780" height="1688" loading="lazy" alt="The minimum selected: interest takes up more than half of the bar, and the total is $4,148.44 over 10 years, 11 months"><figcaption>The minimum: more interest than balance.</figcaption></figure>
+      <figure><img src="/images/card/amount-250.jpg" width="780" height="1688" loading="lazy" alt="$250 selected: a small slice of interest, and a total of $1,959.20 over 8 months"><figcaption>$250 a month: 8 months instead of 11 years.</figcaption></figure>
     </div>
 
     <h3>Why the minimum stays</h3>
@@ -152,7 +152,7 @@
         <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
         <tbody>
           <tr><td>A cost line under every option</td><td>The total payment calculator, then the calculator as the amount screen</td><td>My sketches moved the cost into one bar</td></tr>
-          <tr><td>A table comparing three ways to pay</td><td>Only the amount you chose</td><td>The numbers inside will speak for themselves</td></tr>
+          <tr><td>A table comparing three ways to pay</td><td>One row for the amount you chose, then none: the cost stays on the amount screen</td><td>The numbers inside will speak for themselves</td></tr>
           <tr><td>Buttons for Today, Due date and Other date</td><td>Today by default, plus a scrollable calendar with the due date marked</td><td>My sketch had a calendar, with the due date marked for reference</td></tr>
         </tbody>
       </table>
@@ -182,8 +182,8 @@
     <div class="phones flow">
       <figure><img src="/images/card/start.jpg" width="780" height="1688" loading="lazy" alt="Make a payment: card with its current balance, pay from, Select amount, pay date set to today, and a locked Slide to pay"><figcaption>1 · Balance up front, amount before date.</figcaption></figure>
       <figure><img src="/images/card/amount-250.jpg" width="780" height="1688" loading="lazy" alt="Select amount with $250 chosen: payment, remaining balance and interest in one bar, with the total below"><figcaption>2 · Choose an amount and see its total.</figcaption></figure>
-      <figure><img src="/images/card/main.jpg" width="780" height="1688" loading="lazy" alt="Make a payment with $250 chosen and one table row: 8 months, $1,969"><figcaption>3 · The cost comes back with you.</figcaption></figure>
-      <figure><img src="/images/card/calendar.jpg" width="780" height="1688" loading="lazy" alt="Pay date calendar with today selected and Nov 30 outlined and labeled Due"><figcaption>4 · Pay date: the due date is marked.</figcaption></figure>
+      <figure><img src="/images/card/main.jpg" width="780" height="1688" loading="lazy" alt="Make a payment with $250.00 as the payment amount, the pay date set to today, and Slide to pay ready"><figcaption>3 · Back with the amount set.</figcaption></figure>
+      <figure><img src="/images/card/calendar.jpg" width="780" height="1688" loading="lazy" alt="Pay date calendar with today selected and the due date, Dec 12, outlined and labeled Due"><figcaption>4 · Pay date: the due date is marked.</figcaption></figure>
       <figure><img src="/images/card/done.jpg" width="780" height="1688" loading="lazy" alt="Payment scheduled: $250.00, with a note that paying it every month pays off the card in about 8 months"><figcaption>5 · Confirmed, with what it adds up to.</figcaption></figure>
       <figure><img src="/images/card/amount-statement.jpg" width="780" height="1688" loading="lazy" alt="Last statement balance chosen: no interest, and a total of $1,840.68 over 2 months"><figcaption>Another choice: paying the statement, with no interest.</figcaption></figure>
     </div>
@@ -191,8 +191,8 @@
     <p>I asked Claude to handle these sensibly; it designed them and wrote their wording.</p>
     <div class="phones flow">
       <figure><img src="/images/card/state-over.jpg" width="780" height="1688" loading="lazy" alt="Other amount of $3,000 in red: Enter $1,840.68 or less, your current balance. The bar says That's more than you owe"><figcaption>Over the balance: explains why, and the button is off.</figcaption></figure>
-      <figure><img src="/images/card/state-never.jpg" width="780" height="1688" loading="lazy" alt="$30 entered: the interest section is striped, with Never paid off and Below your $48.37 minimum"><figcaption>Too low: it never pays off, and a late fee may apply.</figcaption></figure>
-      <figure><img src="/images/card/state-late.jpg" width="780" height="1688" loading="lazy" alt="Statement balance chosen with a date after the due date: $4.57 of interest and a note that interest may be added"><figcaption>Paid after the due date: the interest shows up.</figcaption></figure>
+      <figure><img src="/images/card/state-never.jpg" width="780" height="1688" loading="lazy" alt="$20 entered: the interest section is striped, with Never paid off and Below your $25.00 minimum, so a late fee applies"><figcaption>Too low: it never pays off, and a late fee applies.</figcaption></figure>
+      <figure><img src="/images/card/state-late.jpg" width="780" height="1688" loading="lazy" alt="Statement balance chosen with a date after the due date: $74.29 labeled Interest + fee, and a note that it includes a $40 late fee"><figcaption>Paid after the due date: interest and the late fee show up.</figcaption></figure>
     </div>
     <h3>Design system</h3>
     <div class="cards">
