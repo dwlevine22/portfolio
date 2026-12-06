@@ -39,19 +39,19 @@
     </dl>
     <div class="cards glance">
       <div class="card"><span class="mono">// the problem</span><p>Fans can't easily tell where fellow fans are watching the game.</p></div>
-      <div class="card"><span class="mono">// what I did</span><p>Set the brief, made the design decisions, and chose between 4 navigation concepts that Claude built.</p></div>
+      <div class="card"><span class="mono">// what I did</span><p>Set the brief, made the design decisions, chose between concepts Claude built, and kept redesigning after launch.</p></div>
       <div class="card"><span class="mono">// outcome so far</span><p>A live app anyone can use. Claude's heuristic review fixed 11 problems. Testing with fans is next.</p></div>
     </div>
   </div>
 
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
-      <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>The feature and layout decisions, made through rounds of feedback, such as start times instead of a countdown, the Games step and the check-in flow</li><li>Choosing between the concepts Claude built, and combining the parts I liked into the final navigation</li><li>Trying each version, gathering informal feedback from two people who used it, and deploying the site</li><li>"What I learned", in my own words</li></ul></div>
-      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the four navigation concepts as working pages</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log, the principles and the design documentation from my decisions</li><li>Ran the contrast checks and automated tests, and drafted this case study, which I reviewed</li></ul></div>
+      <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>The feature and layout decisions, made through rounds of feedback, such as start times instead of a countdown, the Games step and the check-in flow</li><li>Choosing between the concepts Claude built, and combining the parts I liked into the final navigation</li><li>After launch: splitting check-in into stages, Home grouped by spot, what the feedback form asks and who can take it, and which reward ideas to keep</li><li>Trying each version, gathering informal feedback from two people who used it, and deploying the site</li><li>“What I learned”, in my own words</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the four navigation concepts as working pages, and later three check-in concepts and three reward concepts</li><li>Proposed how crew deals and stamps work, and their rules</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log, the principles and the design documentation from my decisions</li><li>Ran the contrast checks and automated tests, and drafted this case study, which I reviewed</li></ul></div>
     </div>
 
   <figure class="cs-hero">
-    <img src="/images/game-day/spots.jpg" width="1280" height="800" alt="Game Day's Spots step: a Team, Games, Spots step bar, the live New England vs Philadelphia game, and Where the fans are with a list of spots and their fan counts beside a map of Somerville">
+    <img src="/images/game-day/spots.jpg" width="1280" height="800" alt="Game Day's Spots step: a Team, Games, Spots step bar, the live New England vs Minnesota game, and Where the fans are, with The Tap Room showing 3 fans going and 10 here and a crew deal one fan from unlocking, beside a map of Somerville">
   </figure>
 
   <div class="cs-body">
@@ -191,22 +191,25 @@
       <table>
         <thead><tr><th scope="col">my change</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>"Bars" renamed</td><td>Fans under 21 watch games too. Claude suggested "Spots"</td></tr>
+          <tr><td>“Bars” renamed</td><td>Fans under 21 watch games too. Claude suggested “Spots”</td></tr>
           <tr><td>A smaller game card</td><td>It took up too much room. Now the map shows without scrolling</td></tr>
           <tr><td>Start time instead of a countdown</td><td>The time people plan around</td></tr>
+          <tr><td>“Here now” shortened to “Here”</td><td>More room for the spot's name and address</td></tr>
+          <tr><td>A card keeps its old state until you're back on Home</td><td>When a screen changes as you leave it, it feels like you missed something</td></tr>
+          <tr><td>A map pick stays put when you tap or drag elsewhere</td><td>On my phone, the live map kept deselecting and zooming out</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>Before and after</h3>
-    <p>Earlier builds beside the live site, set to the same moment of the same game.</p>
+    <p>Earlier builds beside the site on Nov 17, set to the same moment of the same game. Check-in changed again after this; see below.</p>
 
     <article class="compare">
       <h4>Picking a team</h4>
       <p>From the first build to the Team step.</p>
       <div class="pair">
         <figure><figcaption><b>before</b> · first build, Nov 7</figcaption><img src="/images/game-day/before-team.jpg" width="1280" height="800" loading="lazy" alt="First build: Who are you rooting for today, with saved teams as small chips, an Add a team button, and a sport dropdown beside a search box"></figure>
-        <figure class="after"><figcaption><b>after</b> · live site</figcaption><img src="/images/game-day/after-team.jpg" width="1280" height="800" loading="lazy" alt="Live Team step: a Team, Games, Spots step bar, team search with My teams and sport filter buttons, team cards with stars, and a See Foghorns games button"></figure>
+        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/after-team.jpg" width="1280" height="800" loading="lazy" alt="Nov 17 Team step: a Team, Games, Spots step bar, team search with My teams and sport filter buttons, team cards with stars, and a See Foghorns games button"></figure>
       </div>
       <ul>
         <li>The sport dropdown became one row of filter buttons.</li>
@@ -220,7 +223,7 @@
       <p>Picking a team on the old single page scrolled you down to the game, and your teams left the screen.</p>
       <div class="pair">
         <figure><figcaption><b>before</b> · one long page, Nov 8</figcaption><img src="/images/game-day/before-spots.jpg" width="1280" height="800" loading="lazy" alt="Old single page after picking a team: a tall game card, then Where the fans are with spot cards and a dot map, and no way back to the teams in view"></figure>
-        <figure class="after"><figcaption><b>after</b> · live site</figcaption><img src="/images/game-day/after-spots.jpg" width="1280" height="800" loading="lazy" alt="Live Spots step: the step bar with Team and Games checked, a one-line game card, then the spot list beside a map of pins"></figure>
+        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/after-spots.jpg" width="1280" height="800" loading="lazy" alt="Nov 17 Spots step: the step bar with Team and Games checked, a one-line game card, then the spot list beside a map of pins"></figure>
       </div>
       <ul>
         <li>The step bar keeps Team and Games one tap away.</li>
@@ -234,7 +237,7 @@
       <p>The same moment on a 390px-wide screen.</p>
       <div class="pair phone">
         <figure><figcaption><b>before</b> · Nov 8</figcaption><img src="/images/game-day/m-before-spots.jpg" width="780" height="1688" loading="lazy" alt="Old single page on a phone: the game card fills the top third, with no header or way back to teams in view"></figure>
-        <figure class="after"><figcaption><b>after</b> · live</figcaption><img src="/images/game-day/m-after-spots.jpg" width="780" height="1688" loading="lazy" alt="Live Spots step on a phone: header, step bar, a compact game card, and the map, all on the first screen"></figure>
+        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/m-after-spots.jpg" width="780" height="1688" loading="lazy" alt="Nov 17 Spots step on a phone: header, step bar, a compact game card, and the map, all on the first screen"></figure>
       </div>
       <ul>
         <li>The header and step bar stay on screen.</li>
@@ -247,14 +250,74 @@
       <p>Rebuilt after trying several layouts side by side.</p>
       <div class="pair">
         <figure><figcaption><b>before</b> · Nov 13</figcaption><img src="/images/game-day/before-spot-page.jpg" width="1280" height="800" loading="lazy" alt="Old spot page for The Tap Room: a Back to home link, name, details and hours, then a game box with a fan count and a Sign in to check in button, with ratings further down"></figure>
-        <figure class="after"><figcaption><b>after</b> · live site</figcaption><img src="/images/game-day/after-spot-page.jpg" width="1280" height="800" loading="lazy" alt="Live spot page for The Tap Room: a Where the fans are back link, name, rating and open hours, Popular with, then a game box with Sign in to check in and Switch team buttons"></figure>
+        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/after-spot-page.jpg" width="1280" height="800" loading="lazy" alt="Nov 17 spot page for The Tap Room: a Where the fans are back link, name, rating and open hours, Popular with, then a game box with Sign in to check in and Switch team buttons"></figure>
       </div>
       <ul>
         <li>The rating moved up next to the name, so it's read in order.</li>
-        <li>The back link says where it goes: "Where the fans are", not "Back to home".</li>
+        <li>The back link says where it goes: “Where the fans are”, not “Back to home”.</li>
         <li>Check in and Switch team sit together in the game box.</li>
       </ul>
     </article>
+
+    <h3>After launch: checking in, in stages</h3>
+    <p>Someone I showed Game Day to suggested confirming a check-in with a one-time location check. That made me split checking in into stages. Saying you're going helps people plan ahead, and checking in when you arrive encourages people to actually show up. Leaving early still counts, so you can review the spot.</p>
+    <p>I asked Claude for concepts with a different format for the stages in each, and it built three:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">concept</th><th scope="col">how the stages look</th></tr></thead>
+        <tbody>
+          <tr><td>Steps</td><td>A progress line with three stops, and one button that always does the next thing</td></tr>
+          <tr><td>Ticket</td><td>Get a ticket, scan in, then tear off the stub</td></tr>
+          <tr><td>Status</td><td>A row of buttons, like a chat status: Not going, Going, I'm here, Left</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I chose Steps because it shows the clear order of what's happening. But I pictured it as part of choosing a spot, not only on a spot's page, so I redesigned the flow around it:</p>
+    <ul>
+      <li><strong>“I'm watching here”</strong> on the Spots cards is the first step, for planning.</li>
+      <li><strong>Home groups your games by spot</strong>, since people at one spot may cheer for more than one team. Today's games sit apart from games coming up, because you'd only be there for today's.</li>
+      <li><strong>Check in sits beside the spot's name</strong>, checked once against your location, and becomes Check out once you're in. A Map button next to it explains where directions would open.</li>
+      <li><strong>More games here</strong> on a spot's page lets you add other games at the same place.</li>
+      <li><strong>Switch location</strong> replaced Switch team on a spot's page, since the spot is what you'd change there.</li>
+    </ul>
+    <div class="phones flow">
+      <figure><img src="/images/game-day/m-home-going.jpg" width="780" height="1688" loading="lazy" alt="Home on a phone, Your games: The Tap Room under Today with Map and Check in buttons, a steps line with Going done, 0 of 3 stamps, and the live Foghorns game with 4 going and 10 here and a crew deal one fan away. Coming up below, with Check in locked"><figcaption>Going: Check in is ready on game day.</figcaption></figure>
+      <figure><img src="/images/game-day/m-home-here.jpg" width="780" height="1688" loading="lazy" alt="Home on a phone after checking in: Check out replaces Check in, the steps line shows Checked in at 6:33 PM, and 1 of 3 stamps with Stamped!"><figcaption>Checked in: Check out, and a stamp.</figcaption></figure>
+      <figure><img src="/images/game-day/m-spot-page.jpg" width="780" height="1688" loading="lazy" alt="The Tap Room's page on a phone while checked in, with the steps line, Check out and Switch location"><figcaption>A spot's page: the same steps.</figcaption></figure>
+    </div>
+
+    <h3>Rewards: crew deals and stamps</h3>
+    <p>The same person suggested rewards for checking in, such as deals based on how often you go somewhere. Claude proposed two ways it could work:</p>
+    <ul>
+      <li><strong>Crew deals:</strong> a group goal during a game, like “1 more Foghorns fan here unlocks half-price nachos”. It unlocks for that team's fans checked in there.</li>
+      <li><strong>Stamps:</strong> checking in at a spot earns a stamp, and three make you a Regular there, with a perk.</li>
+    </ul>
+    <p>It also proposed the rules: only real check-ins count, no rewards for writing reviews, no leaderboards, and no drink deals. Then it built three ways to show them, for me to compare: on the spots, on a separate Rewards page, and in the check-in steps on Home.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th></tr></thead>
+        <tbody>
+          <tr><td>Three places to show rewards</td><td>Deals on the spots and stamps in the check-in steps combined. The Rewards page was cut</td></tr>
+          <tr><td>A stamp for every game</td><td>One stamp a day at each spot</td></tr>
+          <tr><td>Dots for stamps, which Claude suggested replacing with words</td><td>Stamp icons. On Home, just the count, “Stamped!” and an info button that explains stamps</td></tr>
+          <tr><td>A table held for Regulars</td><td>I asked whether a crowded bar could keep that promise. It couldn't on busy nights, so seating perks were dropped for ones a full bar can still give</td></tr>
+          <tr><td>“8 more unlock half-price wings”</td><td>“8 more fans here unlock…”, so it's clear what the number counts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A feedback form you unlock by using the app</h3>
+    <p>I wanted visitors to be able to send me feedback, and I set what the form does:</p>
+    <ul>
+      <li>The ten System Usability Scale (SUS) statements, with a box under them to explain the answers.</li>
+      <li>Claude Haiku screens that box for harmful language.</li>
+      <li>It's locked until you've made an account and checked in, so people try the main features before judging them. Tapping the locked link shows a checklist of what's left.</li>
+    </ul>
+    <p>Claude suggested how the answers reach me: a results page only my account can open.</p>
+    <div class="shots two">
+      <figure><img src="/images/game-day/feedback-locked.jpg" width="460" height="270" loading="lazy" alt="Give feedback, locked in the footer, with a bubble: Before you give feedback, Create an account or sign in, Pick a game and a spot, Check in there on game day"><figcaption>Locked: a checklist of what to do first.</figcaption></figure>
+      <figure><img src="/images/game-day/feedback.jpg" width="1280" height="800" loading="lazy" alt="Give feedback page: How easy was it to use, with SUS statements rated 1 to 5 from Strongly disagree to Strongly agree"><figcaption>Unlocked: the SUS statements, then an open box.</figcaption></figure>
+    </div>
   </section>
 
   <section class="chapter" id="design" aria-labelledby="design-h">
@@ -263,16 +326,19 @@
     <p>Three steps, then a spot's page. The step bar stays on top, so going back is always one tap.</p>
     <div class="shots two">
       <figure><img src="/images/game-day/team.jpg" width="1280" height="800" loading="lazy" alt="Team step: search by team or city, My teams and sport filters, team cards with stars, and a See Foghorns games button"><figcaption>1 · Team: search, filter, or pick a saved team.</figcaption></figure>
-      <figure><img src="/images/game-day/games.jpg" width="1280" height="800" loading="lazy" alt="Games step: Pick a game, with the Foghorns' live game and next three games as cards showing kickoff times"><figcaption>2 · Games: the live game and what's coming up.</figcaption></figure>
-      <figure><img src="/images/game-day/spots.jpg" width="1280" height="800" loading="lazy" alt="Spots step: a one-line game card, then spots with their fan counts beside a map of pins"><figcaption>3 · Spots: where the fans are, on a list and a map.</figcaption></figure>
-      <figure><img src="/images/game-day/spot-page.jpg" width="1280" height="800" loading="lazy" alt="The Tap Room's page: rating, hours, Popular with, and a game box with 22 Foghorns fans here, Sign in to check in and Switch team"><figcaption>A spot's page: check in, or switch team.</figcaption></figure>
+      <figure><img src="/images/game-day/games.jpg" width="1280" height="800" loading="lazy" alt="Games step: Pick a game, with the Foghorns' live game against Minnesota picked and their next three games, each card with the teams at opposite edges and the kickoff time"><figcaption>2 · Games: the live game and what's coming up.</figcaption></figure>
+      <figure><img src="/images/game-day/spots.jpg" width="1280" height="800" loading="lazy" alt="Spots step: a one-line game card, then spot cards with going and here counts and a crew deal, beside a map of pins"><figcaption>3 · Spots: who's going and who's here, on a list and a map.</figcaption></figure>
+      <figure><img src="/images/game-day/spot-page.jpg" width="1280" height="800" loading="lazy" alt="The Tap Room's page while checked in: rating, hours, Popular with, and a game box with 3 Foghorns fans going and 11 here including you, the check-in steps, Check out and Switch location"><figcaption>A spot's page: your check-in steps, Check out and Switch location.</figcaption></figure>
     </div>
     <div class="phones four">
       <img src="/images/game-day/m-team.jpg" width="780" height="1688" loading="lazy" alt="The Team step on a phone">
-      <img src="/images/game-day/m-games.jpg" width="780" height="1688" loading="lazy" alt="The Games step on a phone, with the live game picked and a See where Foghorns fans are button">
+      <img src="/images/game-day/m-games.jpg" width="780" height="1688" loading="lazy" alt="The Games step on a phone, with the live game picked">
       <img src="/images/game-day/m-spots.jpg" width="780" height="1688" loading="lazy" alt="The Spots step on a phone, with the game card and map">
-      <img src="/images/game-day/m-spot-page.jpg" width="780" height="1688" loading="lazy" alt="A spot's page on a phone, with Sign in to check in and Switch team side by side">
+      <img src="/images/game-day/m-spot-page.jpg" width="780" height="1688" loading="lazy" alt="A spot's page on a phone while checked in, with the check-in steps, Check out and Switch location">
     </div>
+
+    <h3>Home: your games, by spot</h3>
+    <figure><img src="/images/game-day/home.jpg" width="1280" height="800" loading="lazy" alt="Home, Your games: The Tap Room under Today with Map and Check out, the steps line at Checked in, 1 of 3 stamps Stamped!, and the live Foghorns game with an unlocked half-price nachos deal. Coming up below, with Check in locked until game day"><figcaption>Checked in at The Tap Room, with the crew deal unlocked. Next week's game waits under Coming up.</figcaption></figure>
 
     <h3>Edge and error states</h3>
     <p>Each one says what happened and what to do next. Most of these came from Claude's heuristic review.</p>
@@ -312,10 +378,10 @@
         <thead><tr><th scope="col">heuristic</th><th scope="col">problem</th><th scope="col">fix</th></tr></thead>
         <tbody>
           <tr><td>Visibility of system status</td><td>A failed check-in was silent for sighted users</td><td>A visible message with Sign in or Dismiss</td></tr>
-          <tr><td>Help users recover from errors</td><td>A failed load said "Loading…" forever</td><td>"Couldn't load" with a Try again button</td></tr>
+          <tr><td>Help users recover from errors</td><td>A failed load said “Loading…” forever</td><td>“Couldn't load” with a Try again button</td></tr>
           <tr><td>Recognition rather than recall</td><td>Checking in meant going back to find the spot in the list</td><td>A check-in button on every spot's page</td></tr>
           <tr><td>Error prevention</td><td>Leaving the page lost a half-written review</td><td>Drafts are kept until posted</td></tr>
-          <tr><td>User control and freedom</td><td>No way to delete an account</td><td>"Delete your account", listing exactly what goes</td></tr>
+          <tr><td>User control and freedom</td><td>No way to delete an account</td><td>“Delete your account”, listing exactly what goes</td></tr>
         </tbody>
       </table>
     </div>
@@ -327,7 +393,7 @@
     <p>Game Day runs on Google Cloud with real accounts, check-ins and reviews in a real neighborhood (Somerville, MA), and 600 simulated fans so it never feels empty. What it doesn't have yet is evidence from real fans.</p>
     <h3>What's next</h3>
     <ul>
-      <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log.</li>
+      <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log. The feedback form already collects SUS scores from visitors.</li>
       <li><strong>Passkeys</strong> on Windows and Android, and with VoiceOver.</li>
       <li><strong>New features:</strong> game-night notifications, and crowd forecasts for bar owners.</li>
     </ul>
