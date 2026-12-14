@@ -25,22 +25,26 @@
 </div></header>
 <main id="main" class="wrap">
 
-  <div class="cs-head">
+  <div class="cs-head tldr">
     <a class="crumb mono" href="/projects">← ~/projects</a>
     <h1>Card Payment Redesign</h1>
-    <p class="lede">Paying a credit card means choosing an amount, often without seeing what that choice costs. I redesigned the payment flow and added a feature that shows the cost while you choose, with Claude Code building the prototype.</p>
-    <dl class="facts">
-      <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
-      <div><dt>// team</dt><dd>Solo, working with Claude Code</dd></div>
-      <div><dt>// timeline</dt><dd>November to December 2026</dd></div>
-      <div><dt>// status</dt><dd>Working prototype; not yet tested with people</dd></div>
-      <div><dt>// platform</dt><dd>Mobile app flow, as a web prototype</dd></div>
-      <div><dt>// tools</dt><dd>Pencil and paper, Claude Code (it built the prototype with HTML, CSS and JavaScript)</dd></div>
-    </dl>
-    <div class="cards glance">
-      <div class="card"><span class="mono">// the redesign</span><p>The payment flow, reordered: amount before date, with the balance and due date where you need them.</p></div>
-      <div class="card"><span class="mono">// the new feature</span><p>What each amount costs, shown at the moment you choose it.</p></div>
-      <div class="card"><span class="mono">// outcome so far</span><p>A working prototype you can try below. Testing with people is next.</p></div>
+    <p class="lede">A redesign of a credit card app's payment flow, plus a new feature that shows cardholders what each payment amount costs over time.</p>
+    <div class="tldr-grid">
+      <figure class="cs-hero"><img src="/images/card-payment.jpg" width="1280" height="800" alt="Three phone screens of the redesigned payment flow: the minimum chosen, with a total of $4,148.44 over 10 years and 11 months; $250 chosen, with $1,959.20 over 8 months; and Payment scheduled"></figure>
+      <div class="tldr-text">
+        <dl class="facts row">
+        <div><dt>Role</dt><dd>UX designer, directing Claude Code</dd></div>
+        <div><dt>Team</dt><dd>Solo, with Claude Code</dd></div>
+        <div><dt>Timeline</dt><dd>November to December 2026</dd></div>
+        <div><dt>Tools</dt><dd>Pencil and paper, Claude Code</dd></div>
+        </dl>
+        <div class="pso">
+          <p><b>Problem:</b> People pick a payment amount without seeing what it costs. The statement says how long paying only the minimum takes, but the app screens where you choose don't.</p>
+          <p><b>Solution:</b> The amount now comes before the date, and the amount screen became a calculator: one bar shows your payment, the balance left and the interest, plus the total.</p>
+          <p><b>Outcome:</b> A working prototype anyone can try, with its math checked by automated tests. Testing with people is next.</p>
+        </div>
+        <div class="btns"><a class="btn" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank.">Try the prototype <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
     </div>
     <p class="note mono">An unsolicited concept, using Capital One's app as its reference. Not affiliated with or endorsed by Capital One. The prototype is unbranded, and its card, accounts and amounts are made up.</p>
   </div>

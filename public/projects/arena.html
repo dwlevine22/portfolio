@@ -24,29 +24,27 @@
 </div></header>
 <main id="main" class="wrap">
 
-  <div class="cs-head">
+  <div class="cs-head tldr">
     <a class="crumb mono" href="/projects">← ~/projects</a>
     <h1>3D Arena Map</h1>
-    <p class="lede">Arenas are hard to find your way around. I designed a phone-first 3D map, built with Claude Code, that starts from your seat or gate and walks you to what you need.</p>
-    <div class="btns">
-      <a class="btn" href="https://arena.davidlevine.dev/" target="_blank" rel="noopener">Open the arena <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a>
-    </div>
-    <dl class="facts">
-      <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
-      <div><dt>// team</dt><dd>Solo, working with Claude Code</dd></div>
-      <div><dt>// platform</dt><dd>Responsive web, designed for phones and tablets first</dd></div>
-      <div><dt>// tools</dt><dd>Claude Code (it built the map with TypeScript, three.js and Google Cloud Run)</dd></div>
-    </dl>
-    <div class="cards glance">
-      <div class="card"><span class="mono">// the problem</span><p>In a building with several floors, it's hard to tell where you are, what's nearby and how to get there.</p></div>
-      <div class="card"><span class="mono">// what I did</span><p>Directed Claude Code to build a 3D arena, tried each version on my phone, and redesigned how people get directions.</p></div>
-      <div class="card"><span class="mono">// outcome so far</span><p>A live prototype, with routes to every public place checked automatically. Testing with people is next.</p></div>
+    <p class="lede">A phone-first 3D arena map that shows fans where they are and walks them to seats, food or restrooms.</p>
+    <div class="tldr-grid">
+      <figure class="cs-hero"><img src="/images/arena.jpg" width="1280" height="800" alt="Three phone screens: exploring one floor of the 3D arena, directions to Section 313, and the walk following a blue dot along the concourse"></figure>
+      <div class="tldr-text">
+        <dl class="facts row">
+        <div><dt>Role</dt><dd>UX designer, directing Claude Code</dd></div>
+        <div><dt>Team</dt><dd>Solo, with Claude Code</dd></div>
+        <div><dt>Tools</dt><dd>Claude Code, which built it with three.js</dd></div>
+        </dl>
+        <div class="pso">
+          <p><b>Problem:</b> Signs and flat maps show one floor at a time, so in a multi-floor arena it's hard to tell where you are and how to get somewhere.</p>
+          <p><b>Solution:</b> A 3D map that starts from your seat or gate. Pick a place, then follow a walk the camera tracks, including elevators and a route without stairs.</p>
+          <p><b>Outcome:</b> Live, with automated tests confirming every public place is reachable with and without stairs. I tried each build on my phone. Testing with others is next.</p>
+        </div>
+        <div class="btns"><a class="btn" href="https://arena.davidlevine.dev/" target="_blank" rel="noopener">Open the arena <span class="arr" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></div>
+      </div>
     </div>
   </div>
-
-  <figure class="cs-hero">
-    <img src="/images/arena.jpg" width="1280" height="800" alt="Three phone screens: exploring one floor of the 3D arena, directions to Section 313, and the walk following a blue dot along the concourse">
-  </figure>
 
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
