@@ -49,8 +49,8 @@
 
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
-      <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>The feature and layout decisions, made through rounds of feedback, such as start times instead of a countdown, the Games step and the check-in flow</li><li>Choosing between the concepts Claude built, and combining the parts I liked into the final navigation</li><li>After launch: splitting check-in into stages, Home grouped by spot, what the feedback form asks and who can take it, and which reward ideas to keep</li><li>Trying each version, gathering informal feedback from two people who used it, and deploying the site</li><li>“What I learned”, in my own words</li></ul></div>
-      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the four navigation concepts as working pages, and later three check-in concepts and three reward concepts</li><li>Proposed how crew deals and stamps work, and their rules</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log, the principles and the design documentation from my decisions</li><li>Ran the contrast checks and automated tests, and drafted this case study, which I reviewed</li></ul></div>
+      <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>Every feature and layout decision, made over rounds of feedback, including the final navigation and the check-in flow</li><li>Trying each version, gathering informal feedback from two people, and deploying the site</li><li>“What I learned”, in my own words</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the concepts I chose between, and proposed how the rewards work</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log and principles from my decisions, and drafted this case study, which I reviewed</li></ul></div>
     </div>
 
 
@@ -78,21 +78,12 @@
       <div class="card"><span class="mono">// why it matters to spots</span><p>A spot that becomes a team's home base can count on a crowd every game night.</p></div>
     </div>
     <p class="note mono">A proto-persona: assumed, not yet checked with real fans.</p>
-    <p><strong>The solution:</strong> pick your team and game, then see how many fans are checked in at each spot nearby, on a list and a map.</p>
   </section>
 
   <section class="chapter" id="research" aria-labelledby="research-h">
     <span class="mono">02 · research &amp; synthesis</span>
     <h2 id="research-h">No interviews yet. Here's what I used instead.</h2>
-    <p><strong>Why no formal research:</strong> Game Day started as a prototype I wanted working in about two days, with no time to recruit and interview fans. So I went straight into building with Claude Code and kept it honest in other ways.</p>
-    <ol class="steps" aria-label="Process">
-      <li><b>Assume</b><span>Claude logged the assumption behind each decision.</span></li>
-      <li><b>Build</b><span>Claude built it one feature at a time, from my requests.</span></li>
-      <li><b>Evaluate</b><span>At my request, Claude reviewed every screen against usability heuristics.</span></li>
-      <li><b>Listen</b><span>Informal feedback from two people who tried it.</span></li>
-      <li><b>Compare</b><span>Claude built competing concepts; I chose between them.</span></li>
-      <li><b>Refine</b><span>My small changes, each with a reason.</span></li>
-    </ol>
+    <p><strong>Why no formal research:</strong> Game Day started as a prototype I wanted working in about two days, with no time to recruit and interview fans. So I went straight into building with Claude Code, and kept a log of the assumptions to test later.</p>
     <h3>The insight that shaped the design</h3>
     <p class="big-quote">Someone who tried an early version found the single long page tiring: teams at the top, spots far below.</p>
     <p>Changing your mind meant scrolling up and down. That one comment led to the step-by-step navigation in <a href="#iteration">Ideation</a>.</p>
@@ -171,52 +162,22 @@
       <figure><img src="/images/game-day/team.jpg" width="1280" height="800" loading="lazy" alt="The live Team step: a Team, Games, Spots step bar, team search with My teams and sport filters, and a See Foghorns games button"></figure>
     </article>
 
-    <h3>Where I redirected Claude</h3>
+    <h3>What I changed, and why</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
+        <thead><tr><th scope="col">earlier version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>A ticking countdown to kickoff</td><td>The start time</td><td>I preferred showing when the game starts</td></tr>
-          <tr><td>A tab bar at the bottom of the screen</td><td>Standard web navigation</td><td>It needs to work on large and small screens</td></tr>
-          <tr><td>Three navigation concepts</td><td>Concept D: A's progress line, B's sticky bar, and my fade-in button</td><td>I liked parts of A and B, and added my own idea</td></tr>
-          <tr><td>A highlighted next step plus the button</td><td>Only the fade-in button</td><td>One clear cue to move on</td></tr>
+          <tr><td>A ticking countdown to kickoff</td><td>The start time</td><td>It's the time people plan around</td></tr>
           <tr><td>The next game picked automatically</td><td>A Games step</td><td>People may plan for a later game, not only the next one</td></tr>
-          <tr><td>New accounts starting with favorite teams</td><td>No favorites until people pick them</td><td>They're the person's own choice</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Small changes, each with a reason</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">my change</th><th scope="col">why</th></tr></thead>
-        <tbody>
-          <tr><td>“Bars” renamed</td><td>Fans under 21 watch games too. Claude suggested “Spots”</td></tr>
-          <tr><td>A smaller game card</td><td>It took up too much room. Now the map shows without scrolling</td></tr>
-          <tr><td>Start time instead of a countdown</td><td>The time people plan around</td></tr>
-          <tr><td>“Here now” shortened to “Here”</td><td>More room for the spot's name and address</td></tr>
-          <tr><td>A card keeps its old state until you're back on Home</td><td>When a screen changes as you leave it, it feels like you missed something</td></tr>
-          <tr><td>A map pick stays put when you tap or drag elsewhere</td><td>On my phone, the live map kept deselecting and zooming out</td></tr>
+          <tr><td>A tab bar at the bottom of the screen</td><td>Standard web navigation</td><td>It needs to work on large and small screens</td></tr>
+          <tr><td>A highlighted next step plus the button</td><td>Only the fade-in button</td><td>One clear cue to move on</td></tr>
+          <tr><td>“Bars”</td><td>“Spots”, a name Claude suggested</td><td>Fans under 21 watch games too</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>Before and after</h3>
     <p>Earlier builds beside the site on Nov 17, set to the same moment of the same game. Check-in changed again after this; see below.</p>
-
-    <article class="compare">
-      <h4>Picking a team</h4>
-      <p>From the first build to the Team step.</p>
-      <div class="pair">
-        <figure><figcaption><b>before</b> · first build, Nov 7</figcaption><img src="/images/game-day/before-team.jpg" width="1280" height="800" loading="lazy" alt="First build: Who are you rooting for today, with saved teams as small chips, an Add a team button, and a sport dropdown beside a search box"></figure>
-        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/after-team.jpg" width="1280" height="800" loading="lazy" alt="Nov 17 Team step: a Team, Games, Spots step bar, team search with My teams and sport filter buttons, team cards with stars, and a See Foghorns games button"></figure>
-      </div>
-      <ul>
-        <li>The sport dropdown became one row of filter buttons.</li>
-        <li>Team chips became cards, with a star to save a team.</li>
-        <li>A step bar and a button that appears once a team is picked show what comes next.</li>
-      </ul>
-    </article>
 
     <article class="compare">
       <h4>Finding a spot</h4>
@@ -229,19 +190,6 @@
         <li>The step bar keeps Team and Games one tap away.</li>
         <li>The game card is half the height, so the map shows without scrolling.</li>
         <li>Pins replaced dots on the map.</li>
-      </ul>
-    </article>
-
-    <article class="compare">
-      <h4>On a phone</h4>
-      <p>The same moment on a 390px-wide screen.</p>
-      <div class="pair phone">
-        <figure><figcaption><b>before</b> · Nov 8</figcaption><img src="/images/game-day/m-before-spots.jpg" width="780" height="1688" loading="lazy" alt="Old single page on a phone: the game card fills the top third, with no header or way back to teams in view"></figure>
-        <figure class="after"><figcaption><b>after</b> · Nov 17</figcaption><img src="/images/game-day/m-after-spots.jpg" width="780" height="1688" loading="lazy" alt="Nov 17 Spots step on a phone: header, step bar, a compact game card, and the map, all on the first screen"></figure>
-      </div>
-      <ul>
-        <li>The header and step bar stay on screen.</li>
-        <li>The map starts higher up, on the first screen.</li>
       </ul>
     </article>
 
@@ -261,24 +209,11 @@
 
     <h3>After launch: checking in, in stages</h3>
     <p>Someone I showed Game Day to suggested confirming a check-in with a one-time location check. That made me split checking in into stages. Saying you're going helps people plan ahead, and checking in when you arrive encourages people to actually show up. Leaving early still counts, so you can review the spot.</p>
-    <p>I asked Claude for concepts with a different format for the stages in each, and it built three:</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">concept</th><th scope="col">how the stages look</th></tr></thead>
-        <tbody>
-          <tr><td>Steps</td><td>A progress line with three stops, and one button that always does the next thing</td></tr>
-          <tr><td>Ticket</td><td>Get a ticket, scan in, then tear off the stub</td></tr>
-          <tr><td>Status</td><td>A row of buttons, like a chat status: Not going, Going, I'm here, Left</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>I chose Steps because it shows the clear order of what's happening. But I pictured it as part of choosing a spot, not only on a spot's page, so I redesigned the flow around it:</p>
+    <p>Claude built three concepts, each showing the stages differently: a progress line (Steps), a ticket you scan and tear, and a row of chat-style status buttons. I chose Steps because it shows the order most clearly. But I pictured it as part of choosing a spot, not only on a spot's page, so I redesigned the flow around it:</p>
     <ul>
       <li><strong>“I'm watching here”</strong> on the Spots cards is the first step, for planning.</li>
       <li><strong>Home groups your games by spot</strong>, since people at one spot may cheer for more than one team. Today's games sit apart from games coming up, because you'd only be there for today's.</li>
       <li><strong>Check in sits beside the spot's name</strong>, checked once against your location, and becomes Check out once you're in. A Map button next to it explains where directions would open.</li>
-      <li><strong>More games here</strong> on a spot's page lets you add other games at the same place.</li>
-      <li><strong>Switch location</strong> replaced Switch team on a spot's page, since the spot is what you'd change there.</li>
     </ul>
     <div class="phones flow">
       <figure><img src="/images/game-day/m-home-going.jpg" width="780" height="1688" loading="lazy" alt="Home on a phone, Your games: The Tap Room under Today with Map and Check in buttons, a steps line with Going done, 0 of 3 stamps, and the live Foghorns game with 4 going and 10 here and a crew deal one fan away. Coming up below, with Check in locked"><figcaption>Going: Check in is ready on game day.</figcaption></figure>
@@ -287,37 +222,8 @@
     </div>
 
     <h3>Rewards: crew deals and stamps</h3>
-    <p>The same person suggested rewards for checking in, such as deals based on how often you go somewhere. Claude proposed two ways it could work:</p>
-    <ul>
-      <li><strong>Crew deals:</strong> a group goal during a game, like “1 more Foghorns fan here unlocks half-price nachos”. It unlocks for that team's fans checked in there.</li>
-      <li><strong>Stamps:</strong> checking in at a spot earns a stamp, and three make you a Regular there, with a perk.</li>
-    </ul>
-    <p>It also proposed the rules: only real check-ins count, no rewards for writing reviews, no leaderboards, and no drink deals. Then it built three ways to show them, for me to compare: on the spots, on a separate Rewards page, and in the check-in steps on Home.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th></tr></thead>
-        <tbody>
-          <tr><td>Three places to show rewards</td><td>Deals on the spots and stamps in the check-in steps combined. The Rewards page was cut</td></tr>
-          <tr><td>A stamp for every game</td><td>One stamp a day at each spot</td></tr>
-          <tr><td>Dots for stamps, which Claude suggested replacing with words</td><td>Stamp icons. On Home, just the count, “Stamped!” and an info button that explains stamps</td></tr>
-          <tr><td>A table held for Regulars</td><td>I asked whether a crowded bar could keep that promise. It couldn't on busy nights, so seating perks were dropped for ones a full bar can still give</td></tr>
-          <tr><td>“8 more unlock half-price wings”</td><td>“8 more fans here unlock…”, so it's clear what the number counts</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>A feedback form you unlock by using the app</h3>
-    <p>I wanted visitors to be able to send me feedback, and I set what the form does:</p>
-    <ul>
-      <li>The ten System Usability Scale (SUS) statements, with a box under them to explain the answers.</li>
-      <li>Claude Haiku screens that box for harmful language.</li>
-      <li>It's locked until you've made an account and checked in, so people try the main features before judging them. Tapping the locked link shows a checklist of what's left.</li>
-    </ul>
-    <p>Claude suggested how the answers reach me: a results page only my account can open.</p>
-    <div class="shots two">
-      <figure><img src="/images/game-day/feedback-locked.jpg" width="460" height="270" loading="lazy" alt="Give feedback, locked in the footer, with a bubble: Before you give feedback, Create an account or sign in, Pick a game and a spot, Check in there on game day"><figcaption>Locked: a checklist of what to do first.</figcaption></figure>
-      <figure><img src="/images/game-day/feedback.jpg" width="1280" height="800" loading="lazy" alt="Give feedback page: How easy was it to use, with SUS statements rated 1 to 5 from Strongly disagree to Strongly agree"><figcaption>Unlocked: the SUS statements, then an open box.</figcaption></figure>
-    </div>
+    <p>The same person suggested rewards for checking in. Claude proposed two, with rules that only real check-ins count: <strong>crew deals</strong>, a group goal during a game like “1 more Foghorns fan here unlocks half-price nachos”, and <strong>stamps</strong>, where three check-ins at a spot make you a Regular there, with a perk. It built three ways to show them. I combined two, deals on the spots and stamps in the check-in steps, and cut a separate Rewards page.</p>
+    <p>One proposed perk was a table held for Regulars. I asked whether a crowded bar could keep that promise. It couldn't on busy nights, so seating perks were swapped for ones a full bar can still give.</p>
   </section>
 
   <section class="chapter" id="design" aria-labelledby="design-h">
@@ -379,8 +285,6 @@
         <tbody>
           <tr><td>Visibility of system status</td><td>A failed check-in was silent for sighted users</td><td>A visible message with Sign in or Dismiss</td></tr>
           <tr><td>Help users recover from errors</td><td>A failed load said “Loading…” forever</td><td>“Couldn't load” with a Try again button</td></tr>
-          <tr><td>Recognition rather than recall</td><td>Checking in meant going back to find the spot in the list</td><td>A check-in button on every spot's page</td></tr>
-          <tr><td>Error prevention</td><td>Leaving the page lost a half-written review</td><td>Drafts are kept until posted</td></tr>
           <tr><td>User control and freedom</td><td>No way to delete an account</td><td>“Delete your account”, listing exactly what goes</td></tr>
         </tbody>
       </table>
@@ -393,16 +297,9 @@
     <p>Game Day runs on Google Cloud with real accounts, check-ins and reviews in a real neighborhood (Somerville, MA), and 600 simulated fans so it never feels empty. What it doesn't have yet is evidence from real fans.</p>
     <h3>What's next</h3>
     <ul>
-      <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log. The feedback form already collects SUS scores from visitors.</li>
+      <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log. What would show it works: first-time visitors pick a team, a game and a spot without help, people who say they're going actually check in, and fans come back within a month. The feedback form already collects SUS scores from visitors.</li>
       <li><strong>Passkeys</strong> on Windows and Android, and with VoiceOver.</li>
       <li><strong>New features:</strong> game-night notifications, and crowd forecasts for bar owners.</li>
-    </ul>
-    <h3>What would show it works</h3>
-    <ul>
-      <li><strong>Task completion:</strong> how many first-time visitors pick a team, a game and a spot without help.</li>
-      <li><strong>Going to checked in:</strong> how many people who say they're going actually check in, which is what the stages are for.</li>
-      <li><strong>Coming back:</strong> how many fans check in again within a month, and whether stamps change that.</li>
-      <li><strong>SUS score:</strong> from the feedback form, which already collects it.</li>
     </ul>
     <h3>What I learned</h3>
     <div class="learned">

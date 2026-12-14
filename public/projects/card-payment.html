@@ -49,19 +49,10 @@
     <p class="note mono">An unsolicited concept, using Capital One's app as its reference. Not affiliated with or endorsed by Capital One. The prototype is unbranded, and its card, accounts and amounts are made up.</p>
   </div>
 
-  <section class="proto" aria-labelledby="proto-h">
-    <a class="still" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank."><img src="/images/card/amount-250.jpg" width="780" height="1688" alt="Open the prototype: Select amount, with $250 chosen and a bar showing payment, remaining balance and interest"></a>
-    <div>
-      <h2 id="proto-h">Try it</h2>
-      <p>Tap Select amount, then compare the minimum with a bigger payment. Try $30 in Other, too: it's above the minimum, but it never pays off.</p>
-      <div class="btns"><a class="btn" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank.">Try the prototype <span class="arr" aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
-      <div class="card"><span class="mono">// my part</span><ul><li>Picked this idea from finance projects Claude suggested, and asked to make it a redesign of a real app</li><li>Captured my own app's screens and statement, and wrote my first impressions of them</li><li>Sketched the main screen, the amount picker and the total payment calculator on paper</li><li>Decided the changes, such as amount before date, the calculator as the amount screen, starting empty, keeping the minimum and all four amounts, and the Other box</li><li>Chose to name Capital One in this case study but keep the prototype unbranded, and picked its blue look</li></ul></div>
-      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the prototype's code, and the payoff math</li><li>Gathered the research, and drafted the findings from our review of my screenshots</li><li>Added parts beyond my sketches: the first build's cost lines, the warnings, the confirmation screen and the edge-state wording</li><li>Suggested the project idea and the unbranded prototype, and ran the automated tests that found and fixed the bugs</li><li>Drafted this case study, which I reviewed</li></ul></div>
+      <div class="card"><span class="mono">// my part</span><ul><li>Picked this idea from ones Claude suggested, and made it a redesign of a real app, starting from my own app's screens and statement</li><li>Sketched the main screen, the amount picker and the calculator on paper</li><li>Decided the changes, such as amount before date, the calculator as the amount screen, and keeping the minimum</li><li>Chose to name Capital One here but keep the prototype unbranded, and picked its blue look</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Suggested the project idea and the unbranded prototype</li><li>Wrote all of the code and the payoff math, and ran the tests that found and fixed bugs</li><li>Gathered the research, and added parts beyond my sketches, such as the warnings and the confirmation screen</li><li>Drafted this case study, which I reviewed</li></ul></div>
     </div>
 
 
@@ -80,7 +71,7 @@
   <section class="chapter" id="problem" aria-labelledby="problem-h">
     <span class="mono">01 · problem &amp; context</span>
     <h2 id="problem-h">The cost is on the statement. The choice is somewhere else.</h2>
-    <p>I captured the payment screens of my own Capital One app and my January 2026 statement, then wrote down my first impressions:</p>
+    <p>I captured the payment screens of my own Capital One app and my January 2026 statement, then wrote down my first impressions. They became the list of things to keep:</p>
     <blockquote class="voice"><p>“I am a big fan of the simple yet clean layout of the Capital One app. It isn't flashy at all, which makes it super easy to read and use. The contrast on the screen makes everything else legible too. Due to the simplicity, the buttons don't need many details to communicate that it's a button, simply a different font weight, color, and an icon. I also like slide to pay as it helps prevent an accidental click.”</p></blockquote>
     <p>Reviewing the same screens with Claude added the gap: the statement says how long paying only the minimum takes and what it adds up to, but the two app screens where I'd pick an amount don't show any cost.</p>
     <div class="evidence">
@@ -93,8 +84,6 @@
       <div class="card"><span class="mono">// why it's hard for a bank</span><p>Interest is income. A design that helps customers pay less of it needs a reason the bank would want it, such as trust.</p></div>
     </div>
     <p class="note mono">A proto-persona: assumed, not yet checked with real cardholders.</p>
-    <h3>What I kept, and why</h3>
-    <p>Those first impressions became the list of things to keep: the plain layout that's easy to read, the strong contrast, buttons that need only weight, color and an icon, and Slide to pay, so nobody pays by accident.</p>
     <h3>What I changed</h3>
     <div class="pair-lists">
       <div><span class="mono">before · Capital One's order</span>
@@ -115,7 +104,6 @@
         <tbody>
           <tr><td>About 15% of general-purpose card accounts paid only the minimum in a given cycle</td><td>CFPB, 2025 report (2024 data)</td><td>The minimum is a common choice, worth designing for</td></tr>
           <tr><td>People shown a minimum repaid less: £99 on average, against £175 without it</td><td>Stewart, 2009 (mock bill)</td><td>A visible minimum may pull payments down, so its cost has to be visible too</td></tr>
-          <tr><td>The US statement warning moved about 0.4 percentage points of accounts to the 36-month amount</td><td>Agarwal and others, 2015</td><td>This warning, on its own, did little</td></tr>
           <tr><td>Removing the minimum from a direct debit setup changed choices, but not total repayments over 7 months</td><td>FCA field trial, 2018</td><td>Measure what people pay, not just what they tap</td></tr>
           <tr><td>Apple Card already estimates interest for the amount you pick</td><td>Apple</td><td>The idea isn't new; the way it's explained has to earn its place</td></tr>
         </tbody>
@@ -123,7 +111,7 @@
     </div>
     <h3>The idea the design is built on</h3>
     <p class="big-quote">“Similar to what's on the [statement], but now it is right under the amount people plan on spending.”</p>
-    <p>That's how I described my first sketch. The cost already exists on the statement, so I moved it to the moment of choice. It's a bet, not a proven fix: studies of cost warnings found small effects, so this needs a real test before I'd claim it helps.</p>
+    <p>That's how I described my first sketch. The cost already exists on the statement, so I moved it to the moment of choice. It's a bet, not a proven fix: in the FCA trial, changing the screen didn't change what people repaid in total, so this needs a real test before I'd claim it helps.</p>
   </section>
 
   <section class="chapter" id="ideation" aria-labelledby="ideation-h">
@@ -153,30 +141,17 @@
     <h3>Why the minimum stays</h3>
     <p>The research could be read as a reason to hide the minimum. I'm keeping it, so people know the least they need to pay right then and there. I'd rather show how paying only the minimum affects the total over time than take the option away. The choice stays with them.</p>
 
-    <h3>Where I redirected Claude</h3>
+    <h3>What I changed, and why</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">claude's version</th><th scope="col">what I changed it to</th><th scope="col">why</th></tr></thead>
+        <thead><tr><th scope="col">earlier version</th><th scope="col">now</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>A cost line under every option</td><td>The total payment calculator, then the calculator as the amount screen</td><td>My sketches moved the cost into one bar</td></tr>
-          <tr><td>A table comparing three ways to pay</td><td>One row for the amount you chose, then none: the cost stays on the amount screen</td><td>The numbers inside will speak for themselves</td></tr>
-          <tr><td>Buttons for Today, Due date and Other date</td><td>Today by default, plus a scrollable calendar with the due date marked</td><td>My sketch had a calendar, with the due date marked for reference</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>What changed, and why</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">first idea</th><th scope="col">now</th><th scope="col">why</th></tr></thead>
-        <tbody>
-          <tr><td>Checking the balance on another screen</td><td>The balance next to Pay to</td><td>So people don't have to go back and check it</td></tr>
-          <tr><td>Other amount on a separate screen</td><td>Typed right in the list</td><td>No extra screen, and the decimal point fills in by itself</td></tr>
-          <tr><td>Removing one preset amount</td><td>Keeping all four</td><td>People keep the choices they know, and pick one in two taps once the popup is open</td></tr>
-          <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
           <tr><td>Date before amount</td><td>Amount first</td><td>How much to pay matters more than when. Claude flagged the order; I agreed and sketched it</td></tr>
-          <tr><td>Interest added before the payment</td><td>The payment comes off first</td><td>So the math matches my bar. The estimates changed between rounds</td></tr>
-          <tr><td>A Capital One redesign, start to finish</td><td>Capital One named here as the reference; the prototype is unbranded</td><td>Claude's suggestion, which I chose: a working copy of a real bank's screen could be mistaken for the bank's own</td></tr>
+          <tr><td>The minimum preselected</td><td>Nothing selected</td><td>It's up to the person paying</td></tr>
+          <tr><td>A table comparing three ways to pay</td><td>None: the cost stays on the amount screen</td><td>The numbers in the bar speak for themselves</td></tr>
+          <tr><td>Removing one preset amount</td><td>Keeping all four</td><td>People keep the choices they know, and pick one in two taps once the popup is open</td></tr>
+          <tr><td>Other amount on a separate screen</td><td>Typed right in the list</td><td>No extra screen, and the decimal point fills in by itself</td></tr>
+          <tr><td>Buttons for Today, Due date and Other date</td><td>Today by default, plus a scrollable calendar with the due date marked</td><td>My sketch had a calendar, with the due date marked for reference</td></tr>
         </tbody>
       </table>
     </div>
@@ -185,7 +160,7 @@
   <section class="chapter" id="design" aria-labelledby="design-h">
     <span class="mono">04 · final design &amp; prototype</span>
     <h2 id="design-h">See the cost, then choose.</h2>
-    <p>The whole flow, from opening the payment to scheduling it:</p>
+    <p>The whole flow, from opening the payment to scheduling it. In the prototype, compare the minimum with a bigger payment, and try $30 in Other: it's above the minimum, but it never pays off.</p>
     <div class="phones flow">
       <figure><img src="/images/card/start.jpg" width="780" height="1688" loading="lazy" alt="Make a payment: card with its current balance, pay from, Select amount, pay date set to today, and a locked Slide to pay"><figcaption>1 · Balance up front, amount before date.</figcaption></figure>
       <figure><img src="/images/card/amount-250.jpg" width="780" height="1688" loading="lazy" alt="Select amount with $250 chosen: payment, remaining balance and interest in one bar, with the total below"><figcaption>2 · Choose an amount and see its total.</figcaption></figure>
@@ -253,8 +228,11 @@
   </div>
 
   <div class="next-up">
-    <h2>More of my work</h2>
-    <div class="btns"><a class="btn" href="/projects">All projects <span class="arr" aria-hidden="true">→</span></a></div>
+    <h2>Want to try it?</h2>
+    <div class="btns">
+      <a class="btn" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank.">Try the prototype <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn line" href="/projects">All projects</a>
+    </div>
   </div>
 </main>
 <footer><div class="wrap">

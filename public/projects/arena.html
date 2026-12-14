@@ -48,8 +48,8 @@
 
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
-      <div class="card"><span class="mono">// my part</span><ul><li>The idea of a 3D arena, which I shaped while brainstorming with Claude, and the brief: places to find and directions to follow</li><li>Made it phone-first, and tried every build on my own phone</li><li>The redesign in each round, such as dropping the From and To form, the continuous walk, Accessible route, spreading the floors apart and the camera moves</li><li>Later rounds: how laptop trackpads should rotate the map, and a simpler walking card with End route</li><li>Deploying it</li></ul></div>
-      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code and the 3D model, and laid out the arena's places</li><li>Designed the first version's interface, which I then reworked</li><li>Built the route finding, and the automated tests that check every route</li><li>Listed the laptop controls' problems, and added keyboard controls for moving, turning and zooming the map</li><li>Designed most of the edge states and their wording</li><li>Drafted this case study, including the assumptions and “where this could live”, which I reviewed</li></ul></div>
+      <div class="card"><span class="mono">// my part</span><ul><li>The idea of a 3D arena, which I shaped while brainstorming with Claude, and the brief: places to find and directions to follow</li><li>Made it phone-first, and tried every build on my own phone</li><li>The redesign in each round, such as dropping the From and To form, the continuous walk, Accessible route and spreading the floors apart</li><li>Deploying it</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code and the 3D model, and laid out the arena's places</li><li>Designed the first version's interface, which I then reworked, and most of the edge states</li><li>Built the route finding, and the automated tests that check every route</li><li>Drafted this case study, including the assumptions and “where this could live”, which I reviewed</li></ul></div>
     </div>
 
 
@@ -72,7 +72,6 @@
     <div class="cards glance">
       <div class="card"><span class="mono">// who it's for</span><p>A fan at a game, phone in hand, on the way to the arena or already inside. They know their seat or gate, but not the building.</p></div>
       <div class="card"><span class="mono">// why it matters to fans</span><p>Time spent lost is time away from the game. Some also need a route with no stairs.</p></div>
-      <div class="card"><span class="mono">// where it could live</span><p>Inside a team's app or website, where fans may already go for tickets and game info.</p></div>
     </div>
     <p class="note mono">A proto-persona: assumed, not yet checked with real fans.</p>
     <p><strong>The setting:</strong> a made-up arena in no particular place, with four floors and 337 places, from gates and seating sections to restrooms.</p>
@@ -136,45 +135,15 @@
         <li>The card shrank to one step, a progress bar, Pause and End route. I dropped the back and next arrows to keep it simple while walking.</li>
       </ul>
     </article>
-    <article class="compare">
-      <h4>Telling floors apart</h4>
-      <p>Stacked floors hid each other, so I spread them out.</p>
-      <div class="pair phone">
-        <figure><figcaption><b>before</b> · first build</figcaption><img src="/images/arena/m-before-floors.jpg" width="780" height="1688" loading="lazy" alt="First build on a phone: a round arena with tightly stacked floors on a pale background with trees"></figure>
-        <figure class="after"><figcaption><b>after</b> · now</figcaption><img src="/images/arena/m-floors.jpg" width="780" height="1688" loading="lazy" alt="The arena now, on a phone: four floors spread apart on a dark background, with a square corner, attached shops and escalators between floors"></figure>
-      </div>
-      <ul>
-        <li>Pick a floor, and the others fade to gray outlines.</li>
-        <li>The dark background and no trees leave only the building.</li>
-        <li>A square corner and an angled one make it read as a real arena, not an oval.</li>
-      </ul>
-    </article>
-    <article class="compare">
-      <h4>First screen</h4>
-      <p>Less to read before you can start.</p>
-      <div class="pair phone">
-        <figure><figcaption><b>before</b> · first build</figcaption><img src="/images/arena/m-before-explore.jpg" width="780" height="1688" loading="lazy" alt="First build on a phone: two tabs, search, and four rows of category buttons that fill the sheet"></figure>
-        <figure class="after"><figcaption><b>after</b> · now</figcaption><img src="/images/arena/m-explore.jpg" width="780" height="1688" loading="lazy" alt="Now: a sheet with a drag handle, one sideways row of categories, a You're here row and search"></figure>
-      </div>
-      <ul>
-        <li>Four rows of categories became one row that scrolls sideways.</li>
-        <li>The sheet can be dragged, and follows your finger as you scroll.</li>
-        <li>A “You're here” row says where you are before you ask.</li>
-      </ul>
-    </article>
     <h3>What I rejected from Claude's builds, and why</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">claude's version</th><th scope="col">replaced with</th><th scope="col">why</th></tr></thead>
         <tbody>
-          <tr><td>A time estimate</td><td>Distance only</td><td>Foot traffic can change how long a walk takes, and I didn't want to underestimate it</td></tr>
           <tr><td>White control panels over the map</td><td>Black, slightly see-through buttons with a white outline</td><td>The controls were too prominent</td></tr>
           <tr><td>A home icon</td><td>A zoom-all-the-way-out icon</td><td>“Home” was confusing on a map</td></tr>
-          <tr><td>Separate men's and women's restrooms</td><td>One Restrooms entry</td><td>They're side by side, and the list gets shorter</td></tr>
           <tr><td>The same icon for gates and exits</td><td>A two-way icon for gates</td><td>You can come in through a gate, too</td></tr>
           <tr><td>A camera that snapped around to a place</td><td>A smooth swing to face its front</td><td>The quick turn was jarring</td></tr>
-          <tr><td>Back and next arrows on the walking card</td><td>Only Pause and End route</td><td>Directions while walking should be as simple as possible</td></tr>
-          <tr><td>An X to close the walk</td><td>An End route button</td><td>An X could read as hiding the directions while the route keeps going</td></tr>
           <tr><td>On a trackpad, a two-finger swipe moves the map, like Apple Maps</td><td>A sideways swipe rotates it. Click-drag moves, pinch zooms</td><td>My call. Claude flagged that it differs from other map apps, so the on-screen hint spells it out</td></tr>
         </tbody>
       </table>
@@ -215,16 +184,12 @@
       <div class="card"><b>Never map-only</b><p>Destinations are also in the list or search, so the 3D view is never the only way.</p></div>
       <div class="card"><b>No stairs, checked</b><p>Automated tests confirm accessible routes never use stairs or escalators.</p></div>
       <div class="card"><b>Contrast</b><p>White icons on every pin color are at least 4.6:1.</p></div>
-      <div class="card"><b>Keyboard</b><p>Arrows move the map, Shift + arrows turn and tilt it, + and − zoom, 1, 2, 3, E and A pick a floor, / jumps to search, and Esc ends the walk.</p></div>
+      <div class="card"><b>Keyboard</b><p>Everything works from the keyboard, from moving and zooming the map to ending the walk.</p></div>
       <div class="card"><b>Screen readers</b><p>New instructions are marked up to be announced. Not yet tested with a screen reader.</p></div>
       <div class="card"><b>Motion you control</b><p>Pause or end the route at any point in the walk.</p></div>
     </div>
 
-    <h3>On a laptop</h3>
-    <p>It's designed for phones, but I also wanted it to work well on a laptop. I asked Claude what the controls were and what was wrong with them. The main problem was that rotating the map took a right-click drag, which is awkward on a trackpad. I chose to make a sideways two-finger swipe rotate the map. Claude added up-and-down swipes to tilt it and keyboard controls, and kept pinch for zooming. A mouse still drags to move, right-drags to rotate, and scrolls to zoom.</p>
-
-    <h3>A working build</h3>
-    <p>This isn't a set of mockups. The map, the routes and the walk all run from one set of place data, so the line you follow matches the floor you see.</p>
+    <p><strong>On a laptop:</strong> it's built for phones, but also works with a trackpad, mouse or keyboard.</p>
   </section>
 
   <section class="chapter" id="outcome" aria-labelledby="outcome-h">
@@ -238,8 +203,6 @@
           <tr><td>Every public place can be reached from Gates A, C and E, with and without stairs</td><td>Pass</td></tr>
           <tr><td>There's a way out from the end seats of every row</td><td>Pass</td></tr>
           <tr><td>Routes for general tickets stay out of the Club and Event Levels</td><td>Pass</td></tr>
-          <tr><td>Gray floors flickering as the map turns, which I noticed on my phone</td><td>Fixed by Claude, and checked on a computer</td></tr>
-          <tr><td>Trackpad gestures on a real laptop, in Chrome and Safari</td><td>Not tested yet. Claude tested them with simulated gestures only</td></tr>
           <tr><td>Finding a place with a real person, in a real crowd</td><td>Not tested yet</td></tr>
           <tr><td>A screen reader, and outdoor brightness</td><td>Not tested yet</td></tr>
         </tbody>
