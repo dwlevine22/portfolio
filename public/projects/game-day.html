@@ -33,6 +33,7 @@
     </div>
     <dl class="facts">
       <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
+      <div><dt>// team</dt><dd>Solo, working with Claude Code</dd></div>
       <div><dt>// timeline</dt><dd>November 2026; first working version in about two days</dd></div>
       <div><dt>// platform</dt><dd>Web app for desktop and phone</dd></div>
       <div><dt>// tools</dt><dd>Claude Code (it built the app with Next.js, Firestore and Google Cloud Run)</dd></div>
@@ -44,15 +45,16 @@
     </div>
   </div>
 
+  <figure class="cs-hero">
+    <img src="/images/game-day/spots.jpg" width="1280" height="800" alt="Game Day's Spots step: a Team, Games, Spots step bar, the live New England vs Minnesota game, and Where the fans are, with The Tap Room showing 3 fans going and 10 here and a crew deal one fan from unlocking, beside a map of Somerville">
+  </figure>
+
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
       <div class="card"><span class="mono">// my part</span><ul><li>The idea, the brief, and WCAG 2.1 AA as a requirement from day one</li><li>The feature and layout decisions, made through rounds of feedback, such as start times instead of a countdown, the Games step and the check-in flow</li><li>Choosing between the concepts Claude built, and combining the parts I liked into the final navigation</li><li>After launch: splitting check-in into stages, Home grouped by spot, what the feedback form asks and who can take it, and which reward ideas to keep</li><li>Trying each version, gathering informal feedback from two people who used it, and deploying the site</li><li>“What I learned”, in my own words</li></ul></div>
       <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code, and proposed the build-first plan I followed</li><li>Built the four navigation concepts as working pages, and later three check-in concepts and three reward concepts</li><li>Proposed how crew deals and stamps work, and their rules</li><li>Ran the heuristic review and fixed the 11 problems it found</li><li>Wrote the assumptions log, the principles and the design documentation from my decisions</li><li>Ran the contrast checks and automated tests, and drafted this case study, which I reviewed</li></ul></div>
     </div>
 
-  <figure class="cs-hero">
-    <img src="/images/game-day/spots.jpg" width="1280" height="800" alt="Game Day's Spots step: a Team, Games, Spots step bar, the live New England vs Minnesota game, and Where the fans are, with The Tap Room showing 3 fans going and 10 here and a crew deal one fan from unlocking, beside a map of Somerville">
-  </figure>
 
   <div class="cs-body">
   <nav class="cs-nav" aria-label="Case study sections">
@@ -396,6 +398,13 @@
       <li><strong>Usability test</strong> with 3 to 5 fans, including a screen reader user, checking the assumptions log. The feedback form already collects SUS scores from visitors.</li>
       <li><strong>Passkeys</strong> on Windows and Android, and with VoiceOver.</li>
       <li><strong>New features:</strong> game-night notifications, and crowd forecasts for bar owners.</li>
+    </ul>
+    <h3>What would show it works</h3>
+    <ul>
+      <li><strong>Task completion:</strong> how many first-time visitors pick a team, a game and a spot without help.</li>
+      <li><strong>Going to checked in:</strong> how many people who say they're going actually check in, which is what the stages are for.</li>
+      <li><strong>Coming back:</strong> how many fans check in again within a month, and whether stamps change that.</li>
+      <li><strong>SUS score:</strong> from the feedback form, which already collects it.</li>
     </ul>
     <h3>What I learned</h3>
     <div class="learned">

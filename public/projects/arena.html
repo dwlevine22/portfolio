@@ -33,6 +33,7 @@
     </div>
     <dl class="facts">
       <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
+      <div><dt>// team</dt><dd>Solo, working with Claude Code</dd></div>
       <div><dt>// platform</dt><dd>Responsive web, designed for phones and tablets first</dd></div>
       <div><dt>// tools</dt><dd>Claude Code (it built the map with TypeScript, three.js and Google Cloud Run)</dd></div>
     </dl>
@@ -43,15 +44,16 @@
     </div>
   </div>
 
+  <figure class="cs-hero">
+    <img src="/images/arena.jpg" width="1280" height="800" alt="Three phone screens: exploring one floor of the 3D arena, directions to Section 313, and the walk following a blue dot along the concourse">
+  </figure>
+
     <h2 class="who-h">Who did what</h2>
     <div class="cards who">
       <div class="card"><span class="mono">// my part</span><ul><li>The idea of a 3D arena, which I shaped while brainstorming with Claude, and the brief: places to find and directions to follow</li><li>Made it phone-first, and tried every build on my own phone</li><li>The redesign in each round, such as dropping the From and To form, the continuous walk, Accessible route, spreading the floors apart and the camera moves</li><li>Later rounds: how laptop trackpads should rotate the map, and a simpler walking card with End route</li><li>Deploying it</li></ul></div>
       <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the code and the 3D model, and laid out the arena's places</li><li>Designed the first version's interface, which I then reworked</li><li>Built the route finding, and the automated tests that check every route</li><li>Listed the laptop controls' problems, and added keyboard controls for moving, turning and zooming the map</li><li>Designed most of the edge states and their wording</li><li>Drafted this case study, including the assumptions and “where this could live”, which I reviewed</li></ul></div>
     </div>
 
-  <figure class="cs-hero">
-    <img src="/images/arena.jpg" width="1280" height="800" alt="Three phone screens: exploring one floor of the 3D arena, directions to Section 313, and the walk following a blue dot along the concourse">
-  </figure>
 
   <div class="cs-body">
   <nav class="cs-nav" aria-label="Case study sections">
@@ -108,6 +110,7 @@
     <span class="mono">03 · ideation &amp; decisions</span>
     <h2 id="ideation-h">From reading directions to following them.</h2>
     <p>I didn't compare separate concepts side by side here. I took one working idea through several rounds, and replaced the parts that didn't hold up.</p>
+    <h3>Before and after</h3>
     <article class="compare">
       <h4>Getting directions</h4>
       <p>Claude's first build asked people to fill in a form. I removed it, because the app can already know both ends of the trip.</p>
@@ -246,6 +249,13 @@
     </div>
     <h3>Where this could live</h3>
     <p>I see this as part of a team's app or website, not an app of its own. The fan's ticket could set the starting seat, the team's colors could replace the green, and the food and shop listings could come from the arena. A real version would also need the venue's floor plans and a way to locate people indoors.</p>
+    <h3>What would show it works</h3>
+    <ul>
+      <li><strong>Task completion:</strong> how many people find a place and reach it, starting from their seat.</li>
+      <li><strong>Wrong turns:</strong> how often people leave the route or end it early.</li>
+      <li><strong>Time to start:</strong> how long it takes from opening the map to starting a walk.</li>
+      <li><strong>Accessible route:</strong> whether people who need it find the switch on their own.</li>
+    </ul>
     <h3>What's next</h3>
     <ul>
       <li><strong>Usability test:</strong> can people find a place and follow the walk while standing in a crowd?</li>

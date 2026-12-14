@@ -31,6 +31,8 @@
     <p class="lede">Paying a credit card means choosing an amount, often without seeing what that choice costs. I redesigned the payment flow and added a feature that shows the cost while you choose, with Claude Code building the prototype.</p>
     <dl class="facts">
       <div><dt>// role</dt><dd>UX designer; I directed Claude Code, which wrote the code</dd></div>
+      <div><dt>// team</dt><dd>Solo, working with Claude Code</dd></div>
+      <div><dt>// timeline</dt><dd>November to December 2026</dd></div>
       <div><dt>// status</dt><dd>Working prototype; not yet tested with people</dd></div>
       <div><dt>// platform</dt><dd>Mobile app flow, as a web prototype</dd></div>
       <div><dt>// tools</dt><dd>Pencil and paper, Claude Code (it built the prototype with HTML, CSS and JavaScript)</dd></div>
@@ -43,12 +45,6 @@
     <p class="note mono">An unsolicited concept, using Capital One's app as its reference. Not affiliated with or endorsed by Capital One. The prototype is unbranded, and its card, accounts and amounts are made up.</p>
   </div>
 
-    <h2 class="who-h">Who did what</h2>
-    <div class="cards who">
-      <div class="card"><span class="mono">// my part</span><ul><li>Picked this idea from finance projects Claude suggested, and asked to make it a redesign of a real app</li><li>Captured my own app's screens and statement, and wrote my first impressions of them</li><li>Sketched the main screen, the amount picker and the total payment calculator on paper</li><li>Decided the changes, such as amount before date, the calculator as the amount screen, starting empty, keeping the minimum and all four amounts, and the Other box</li><li>Chose to name Capital One in this case study but keep the prototype unbranded, and picked its blue look</li></ul></div>
-      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the prototype's code, and the payoff math</li><li>Gathered the research, and drafted the findings from our review of my screenshots</li><li>Added parts beyond my sketches: the first build's cost lines, the warnings, the confirmation screen and the edge-state wording</li><li>Suggested the project idea and the unbranded prototype, and ran the automated tests that found and fixed the bugs</li><li>Drafted this case study, which I reviewed</li></ul></div>
-    </div>
-
   <section class="proto" aria-labelledby="proto-h">
     <a class="still" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank."><img src="/images/card/amount-250.jpg" width="780" height="1688" alt="Open the prototype: Select amount, with $250 chosen and a bar showing payment, remaining balance and interest"></a>
     <div>
@@ -57,6 +53,13 @@
       <div class="btns"><a class="btn" href="/prototypes/card-payment/" data-prototype data-title="Card payment prototype" data-note="Concept with made-up numbers. Not affiliated with or endorsed by Capital One or any bank.">Try the prototype <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
+
+    <h2 class="who-h">Who did what</h2>
+    <div class="cards who">
+      <div class="card"><span class="mono">// my part</span><ul><li>Picked this idea from finance projects Claude suggested, and asked to make it a redesign of a real app</li><li>Captured my own app's screens and statement, and wrote my first impressions of them</li><li>Sketched the main screen, the amount picker and the total payment calculator on paper</li><li>Decided the changes, such as amount before date, the calculator as the amount screen, starting empty, keeping the minimum and all four amounts, and the Other box</li><li>Chose to name Capital One in this case study but keep the prototype unbranded, and picked its blue look</li></ul></div>
+      <div class="card"><span class="mono">// claude's part</span><ul><li>Wrote all of the prototype's code, and the payoff math</li><li>Gathered the research, and drafted the findings from our review of my screenshots</li><li>Added parts beyond my sketches: the first build's cost lines, the warnings, the confirmation screen and the edge-state wording</li><li>Suggested the project idea and the unbranded prototype, and ran the automated tests that found and fixed the bugs</li><li>Drafted this case study, which I reviewed</li></ul></div>
+    </div>
+
 
   <div class="cs-body">
   <nav class="cs-nav" aria-label="Case study sections">
@@ -226,6 +229,14 @@
         </tbody>
       </table>
     </div>
+    <h3>What would show it works</h3>
+    <p>The FCA trial in the research is the warning here: changing what people tap isn't the same as changing what they pay. So the measures are about money over time.</p>
+    <ul>
+      <li><strong>Understanding:</strong> after choosing, can people say roughly what paying only the minimum would cost them?</li>
+      <li><strong>Amount paid:</strong> how much people pay each month, compared with the current flow, over several months.</li>
+      <li><strong>Minimum-only payments:</strong> how often people pay just the minimum. Lower is better, but it should stay their choice.</li>
+      <li><strong>Mistakes:</strong> late payments and amounts typed wrong, so the new screen doesn't slow people down or confuse them.</li>
+    </ul>
     <h3>What's next</h3>
     <ul>
       <li><strong>Check the bar's scale.</strong> It always fills the width, so a longer payoff doesn't look longer. Do people read it that way?</li>
