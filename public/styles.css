@@ -494,19 +494,24 @@ blockquote.voice p { margin: 0; color: var(--text) !important; font-size: 1.05re
 .r-item ul { color: var(--soft); margin: 10px 0 0; padding-left: 1.2em; max-width: 80ch; }
 .r-item li + li { margin-top: 6px; }
 .resume .kv { margin-top: 0; }
-/* Main menu: below 600px the logo and four links don't fit on one line, so a Menu button opens them (nav.js) */
+/* Main menu: below 600px the logo and four links don't fit on one line, so a Menu button opens them (nav.js).
+   The links slide open and closed, and the three lines of the icon turn into an X and back. */
 .menu-btn { display: none; }
+.nav-links { display: contents; } /* wide screens: the links sit straight in the header row */
 @media (max-width: 599px) {
+  .top.has-menu .wrap { row-gap: 0; padding-block: 10px; align-content: flex-start; min-height: 0; }
   .top.has-menu .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin-right: -10px; background: transparent; color: var(--text); border: 0; border-radius: 10px; cursor: pointer; transition: color .15s, background .15s; }
-  .top.has-menu .menu-btn svg { width: 26px; height: 26px; }
   .top.has-menu .menu-btn:hover { color: var(--mint); background: var(--panel); }
-  .top.has-menu .menu-btn .i-close, .top.has-menu .menu-btn[aria-expanded="true"] .i-open { display: none; }
-  .top.has-menu .menu-btn[aria-expanded="true"] .i-close { display: block; }
-  .top.has-menu nav { display: none; }
-  .top.has-menu.open .wrap { padding-top: 10px; } /* keeps the logo and button where they sit when closed */
-  .top.has-menu.open nav { display: flex; flex-direction: column; flex-basis: 100%; gap: 4px; padding: 2px 0 14px; }
-  .top.has-menu.open nav a { padding: 12px 14px; font-size: 1.05rem; }
+  .menu-btn path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; transform-box: view-box; transform-origin: 12px 12px; transition: transform .3s var(--ease), opacity .2s var(--ease); }
+  .menu-btn[aria-expanded="true"] .l1 { transform: rotate(45deg) translateY(5px); }
+  .menu-btn[aria-expanded="true"] .l2 { opacity: 0; transform: scaleX(.2); }
+  .menu-btn[aria-expanded="true"] .l3 { transform: rotate(-45deg) translateY(-5px); }
+  .top.has-menu nav { display: grid; grid-template-rows: 0fr; flex-basis: 100%; opacity: 0; visibility: hidden; padding: 0; transition: grid-template-rows .35s var(--ease), opacity .25s var(--ease), padding .35s var(--ease), visibility 0s linear .35s; }
+  .top.has-menu.open nav { grid-template-rows: 1fr; opacity: 1; visibility: visible; padding: 12px 0 4px; transition: grid-template-rows .35s var(--ease), opacity .25s var(--ease) .05s, padding .35s var(--ease), visibility 0s; }
+  .top.has-menu .nav-links { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; }
+  .top.has-menu nav a { padding: 12px 14px; font-size: 1.05rem; }
 }
+@media (prefers-reduced-motion: reduce) { .menu-btn path, .top.has-menu nav { transition: none !important; } }
 .r-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0 !important; }
 .r-links a { color: var(--text); }
 .r-links a:hover { color: var(--mint); }
